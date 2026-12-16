@@ -593,6 +593,66 @@
       transform: scale(0.95);
     }
 
+    /* Banner Tulisan Melayang di Atas Footer */
+    .promo-float-wrap {
+      padding: 0 1.15rem 1rem;
+      margin-top: 0.25rem;
+    }
+
+    .promo-float-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--primary-soft) 100%);
+      border: 1px solid rgba(30, 86, 160, 0.2);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1.1rem;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      animation: promoFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes promoFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    .promo-float-card:hover {
+      animation-play-state: paused;
+    }
+
+    .promo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 800;
+      text-decoration: none;
+      padding: 0.14rem 0.55rem;
+      border-radius: var(--radius-full);
+      transition: var(--transition);
+      vertical-align: middle;
+    }
+
+    .promo-link-web {
+      color: var(--primary-color);
+      background: #DBEAFE;
+    }
+
+    .promo-link-web:hover {
+      background: var(--primary-color);
+      color: #FFFFFF;
+    }
+
+    .promo-link-wa {
+      color: #047857;
+      background: #D1FAE5;
+    }
+
+    .promo-link-wa:hover {
+      background: #059669;
+      color: #FFFFFF;
+    }
+
     /* ===================================================================
        FOOTER APLIKASI
        =================================================================== */
@@ -1447,6 +1507,20 @@
           </div>
         </section>
       </main>
+
+      <!-- Tulisan Melayang Promosi Pengembang di Atas Footer -->
+      <aside class="promo-float-wrap" aria-label="Informasi Pengembang">
+        <div class="promo-float-card">
+          Ingin aplikasi lainnya silahkan kunjungi
+          <a href="https://zazntekno.my.id/" target="_blank" rel="noopener noreferrer" class="promo-link promo-link-web">
+            ZaznTekno
+          </a>
+          atau hubungi pengembang melalui WhatsApp
+          <a href="https://wa.me/6282371962881" target="_blank" rel="noopener noreferrer" class="promo-link promo-link-wa" title="Chat WhatsApp 082371962881">
+            Supriyadi
+          </a>
+        </div>
+      </aside>
 
       <!-- Footer -->
       <footer class="app-footer">
