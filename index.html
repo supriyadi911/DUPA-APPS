@@ -1310,6 +1310,105 @@
       object-fit: contain;
     }
 
+    /* Daftar Log Aktivitas Admin (Mobile-First) */
+    .log-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .log-toolbar .form-select {
+      flex: 1;
+      min-width: 160px;
+      padding: 0.58rem 0.8rem;
+      font-size: 0.82rem;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-height: 460px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .log-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .log-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .log-action-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius-full);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .log-action-tag.info {
+      background: var(--primary-soft);
+      color: var(--primary-color);
+    }
+
+    .log-action-tag.success {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .log-action-tag.failed {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .log-time {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-detail {
+      font-size: 0.83rem;
+      color: var(--text-main);
+      font-weight: 600;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .log-actor {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .log-empty {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      border: 1px dashed #CBD5E1;
+    }
+
     /* ===================================================================
        NOTIFIKASI TOAST, LOADING OVERLAY & MODAL KONFIRMASI
        =================================================================== */
@@ -1748,6 +1847,7 @@
           <div class="admin-tabs" role="tablist">
             <button type="button" class="tab-btn active" data-tab="tab-links" role="tab">Link Aplikasi</button>
             <button type="button" class="tab-btn" data-tab="tab-identity" role="tab">Identitas &amp; Tampilan</button>
+            <button type="button" class="tab-btn" data-tab="tab-logs" role="tab">Log Aktivitas</button>
             <button type="button" class="tab-btn" data-tab="tab-security" role="tab">Akun Admin</button>
             <button type="button" class="tab-btn" data-tab="tab-cloud" role="tab">Database Cloud</button>
             <button type="button" class="tab-btn" data-tab="tab-backup" role="tab">Backup &amp; Reset</button>
@@ -1901,6 +2001,35 @@
             </div>
           </div>
 
+          <!-- ================= TAB: LOG AKTIVITAS ================= -->
+          <div id="tab-logs" class="tab-panel hidden">
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title">Log Aktivitas &amp; Akses Aplikasi</h3>
+                <span id="badge-logs-count" class="status-badge ok">0 Aktivitas</span>
+              </div>
+
+              <p style="font-size:0.81rem; color:var(--text-muted); margin-bottom:0.95rem; line-height:1.45;">
+                Memantau kunjungan portal, aplikasi sekolah yang dibuka pengguna, serta riwayat login dan perubahan pengaturan admin.
+              </p>
+
+              <div class="log-toolbar">
+                <select id="log-filter-type" class="form-select" aria-label="Filter jenis aktivitas">
+                  <option value="all">Semua Aktivitas</option>
+                  <option value="access">Akses Pengguna (Portal &amp; Aplikasi)</option>
+                  <option value="admin">Aktivitas Admin</option>
+                  <option value="failed">Gagal / Diblokir</option>
+                </select>
+                <button type="button" id="btn-refresh-logs" class="btn btn-secondary" style="min-height:40px; padding:0.45rem 0.85rem; font-size:0.8rem;">Muat Ulang</button>
+                <button type="button" id="btn-clear-logs" class="btn btn-danger" style="min-height:40px; padding:0.45rem 0.85rem; font-size:0.8rem;">Hapus Log</button>
+              </div>
+
+              <div id="admin-logs-list" class="log-list">
+                <div class="log-empty">Memuat riwayat aktivitas...</div>
+              </div>
+            </div>
+          </div>
+
           <!-- ================= TAB 3: KEAMANAN AKUN ADMIN ================= -->
           <div id="tab-security" class="tab-panel hidden">
             <div class="settings-card">
@@ -2042,7 +2171,9 @@
       const GAS_URL_KEY = 'sdn1_durian_payung_gas_url';
       const SESSION_KEY = 'sdn1_durian_payung_admin_session';
       const TOKEN_KEY   = 'sdn1_durian_payung_admin_token';
-      const APP_VERSION = '1.2.0';
+      const LOGS_KEY    = 'sdn1_durian_payung_activity_logs';
+      const VISIT_FLAG  = 'sdn1_durian_payung_visit_logged';
+      const APP_VERSION = '1.3.0';
 
       // Koleksi Ikon SVG Preset untuk Kartu Sub-Aplikasi
       const APP_ICON_PRESETS = {
@@ -2288,6 +2419,7 @@
       let tempLogoData = null; // Menyimpan perubahan logo sementara sebelum tombol Simpan ditekan
       let newAppIconDraft = { iconType: 'preset', iconPreset: 'globe', iconColor: '#1D4ED8', iconData: '' };
       let editAppIconDrafts = {}; // Menyimpan draft perubahan ikon per app.id di panel admin
+      let cachedActivityLogs = [];
 
       function getGasUrl() {
         const stored = (localStorage.getItem(GAS_URL_KEY) || '').trim();
@@ -2405,6 +2537,197 @@
           console.error('Gagal menyimpan konfigurasi:', err);
           showToast('Penyimpanan penuh atau tidak diizinkan oleh browser.', 'error');
           return false;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         2B. MANAJEMEN LOG AKTIVITAS (CLOUD GAS & LOKAL)
+         ------------------------------------------------------------------- */
+      function getDeviceSummary() {
+        const ua = navigator.userAgent || '';
+        let device = 'Desktop';
+        if (/Android/i.test(ua)) device = 'Android';
+        else if (/iPhone|iPad|iPod/i.test(ua)) device = 'iOS';
+        else if (/Mobile/i.test(ua)) device = 'Mobile';
+
+        const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone;
+        return device + (isStandalone ? ' (PWA)' : ' (Browser)');
+      }
+
+      function loadLocalLogs() {
+        try {
+          const raw = localStorage.getItem(LOGS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function appendLocalLog(username, action, status, detail) {
+        try {
+          const logs = loadLocalLogs();
+          logs.unshift({
+            timestamp: new Date().toISOString(),
+            username: username || 'Pengguna',
+            action: action || 'INFO',
+            status: status || 'INFO',
+            detail: detail || ''
+          });
+          localStorage.setItem(LOGS_KEY, JSON.stringify(logs.slice(0, 120)));
+        } catch (_) {
+          // Abaikan bila LocalStorage penuh
+        }
+      }
+
+      /**
+       * Mencatat aktivitas akses pengguna (buka portal / buka sub-aplikasi)
+       * secara ringan di latar belakang tanpa memperlambat navigasi
+       */
+      function recordUserAccess(eventType, detailText) {
+        const detail = detailText + ' • ' + getDeviceSummary();
+        appendLocalLog('Pengguna', eventType, 'INFO', detail);
+
+        if (isCloudEnabled()) {
+          gasPost({
+            action: 'logAccess',
+            eventType: eventType,
+            actor: 'Pengguna',
+            detail: detail
+          }).catch(() => {
+            // Abaikan error jaringan agar tidak mengganggu pengguna
+          });
+        }
+      }
+
+      function formatLogTimestamp(isoStr) {
+        if (!isoStr) return '-';
+        try {
+          const d = new Date(isoStr);
+          if (isNaN(d.getTime())) return String(isoStr);
+          return new Intl.DateTimeFormat('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          }).format(d);
+        } catch (_) {
+          return String(isoStr);
+        }
+      }
+
+      function getLogActionLabel(action) {
+        const map = {
+          VISIT_PORTAL: 'Kunjungan Portal',
+          OPEN_APP: 'Buka Aplikasi',
+          LOGIN: 'Login Admin',
+          LOGOUT: 'Logout Admin',
+          SAVE_APP: 'Ubah Link',
+          SAVE_APPS_LIST: 'Kelola Aplikasi',
+          SAVE_IDENTITY: 'Ubah Identitas',
+          CHANGE_PASSWORD: 'Ganti Password',
+          IMPORT_CONFIG: 'Impor JSON',
+          FACTORY_RESET: 'Reset Awal',
+          CLEAR_LOGS: 'Hapus Log'
+        };
+        return map[action] || action || 'Aktivitas';
+      }
+
+      function renderActivityLogs() {
+        const listEl = document.getElementById('admin-logs-list');
+        const badgeEl = document.getElementById('badge-logs-count');
+        const filterEl = document.getElementById('log-filter-type');
+        if (!listEl) return;
+
+        const filter = filterEl ? filterEl.value : 'all';
+        const filtered = cachedActivityLogs.filter((item) => {
+          const act = String(item.action || '').toUpperCase();
+          const st = String(item.status || '').toUpperCase();
+          if (filter === 'access') return act === 'VISIT_PORTAL' || act === 'OPEN_APP';
+          if (filter === 'admin') return act !== 'VISIT_PORTAL' && act !== 'OPEN_APP';
+          if (filter === 'failed') return st === 'FAILED' || st === 'BLOCKED';
+          return true;
+        });
+
+        if (badgeEl) {
+          badgeEl.textContent = filtered.length + ' Aktivitas';
+        }
+
+        listEl.textContent = '';
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'log-empty';
+          empty.textContent = 'Belum ada catatan aktivitas yang sesuai filter.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((log) => {
+          const item = document.createElement('div');
+          item.className = 'log-item';
+
+          const top = document.createElement('div');
+          top.className = 'log-item-top';
+
+          const tag = document.createElement('span');
+          const st = String(log.status || 'INFO').toUpperCase();
+          const tagClass = (st === 'FAILED' || st === 'BLOCKED') ? 'failed' : (st === 'SUCCESS' ? 'success' : 'info');
+          tag.className = 'log-action-tag ' + tagClass;
+          tag.textContent = getLogActionLabel(log.action) + (st === 'FAILED' || st === 'BLOCKED' ? ' (' + st + ')' : '');
+
+          const timeEl = document.createElement('span');
+          timeEl.className = 'log-time';
+          timeEl.textContent = formatLogTimestamp(log.timestamp);
+
+          top.appendChild(tag);
+          top.appendChild(timeEl);
+
+          const detailEl = document.createElement('div');
+          detailEl.className = 'log-detail';
+          detailEl.textContent = log.detail || '-';
+
+          const actorEl = document.createElement('div');
+          actorEl.className = 'log-actor';
+          actorEl.textContent = 'Aktor: ' + (log.username || 'Pengguna');
+
+          item.appendChild(top);
+          item.appendChild(detailEl);
+          item.appendChild(actorEl);
+          listEl.appendChild(item);
+        });
+      }
+
+      async function fetchAndRenderLogs(showFeedback = false) {
+        const listEl = document.getElementById('admin-logs-list');
+        if (listEl && showFeedback) {
+          listEl.innerHTML = '<div class="log-empty">Mengambil log terbaru...</div>';
+        }
+
+        if (isCloudEnabled() && adminToken) {
+          try {
+            const res = await gasPost({ action: 'getLogs', token: adminToken, limit: 100 });
+            if (res && res.ok && Array.isArray(res.logs)) {
+              cachedActivityLogs = res.logs;
+              renderActivityLogs();
+              if (showFeedback) showToast('Log aktivitas berhasil diperbarui.', 'success');
+              return;
+            }
+            if (showFeedback) {
+              showToast((res && res.error) || 'Gagal memuat log dari Google Sheets.', 'warning');
+            }
+          } catch (err) {
+            if (showFeedback) {
+              showToast('Gagal mengambil log Cloud: ' + err.message, 'error');
+            }
+          }
+        }
+
+        cachedActivityLogs = loadLocalLogs();
+        renderActivityLogs();
+        if (showFeedback && !isCloudEnabled()) {
+          showToast('Menampilkan log aktivitas lokal perangkat.', 'info');
         }
       }
 
@@ -2833,6 +3156,8 @@
           showToast('Aplikasi belum dikonfigurasi oleh administrator', 'warning');
           return;
         }
+
+        recordUserAccess('OPEN_APP', 'Membuka aplikasi: ' + app.name);
 
         showLoading('Membuka ' + app.name + '...', 'Mengalihkan ke layanan digital sekolah');
         setTimeout(() => {
@@ -3331,6 +3656,9 @@
           cloudBadge.className = 'status-badge ' + (isCloudEnabled() ? 'ok' : 'warn');
           cloudBadge.textContent = isCloudEnabled() ? 'Terhubung Cloud' : 'Mode Lokal';
         }
+
+        // Muat Log Aktivitas
+        fetchAndRenderLogs(false);
       }
 
       /* -------------------------------------------------------------------
@@ -3437,9 +3765,11 @@
           if (username === config.admin.username && computedHash === config.admin.passwordHash) {
             isAdminLoggedIn = true;
             sessionStorage.setItem(SESSION_KEY, 'true');
+            appendLocalLog(username, 'LOGIN', 'SUCCESS', 'Login admin berhasil (Mode Lokal)');
             updateAdminAuthView();
             showToast('Login admin berhasil (Mode Lokal).', 'success');
           } else {
+            appendLocalLog(username, 'LOGIN', 'FAILED', 'Username atau password salah (Mode Lokal)');
             showToast('Username atau password salah.', 'error');
           }
         });
@@ -3474,7 +3804,41 @@
             btn.classList.add('active');
             const panel = document.getElementById(targetId);
             if (panel) panel.classList.remove('hidden');
+            if (targetId === 'tab-logs') {
+              fetchAndRenderLogs(false);
+            }
           });
+        });
+
+        // Tab Log Aktivitas: Filter, Muat Ulang & Hapus Log
+        document.getElementById('log-filter-type').addEventListener('change', renderActivityLogs);
+        document.getElementById('btn-refresh-logs').addEventListener('click', () => fetchAndRenderLogs(true));
+        document.getElementById('btn-clear-logs').addEventListener('click', async () => {
+          const ok = await askConfirm(
+            'Hapus Semua Log Aktivitas?',
+            'Seluruh riwayat kunjungan dan aktivitas yang tercatat akan dibersihkan.'
+          );
+          if (!ok) return;
+
+          if (isCloudEnabled() && adminToken) {
+            showLoading('Membersihkan Log...', 'Menghapus catatan pada Google Sheets');
+            try {
+              const res = await gasPost({ action: 'clearLogs', token: adminToken });
+              hideLoading();
+              if (!res.ok) {
+                showToast(res.error || 'Gagal membersihkan log di Google Sheets.', 'error');
+                return;
+              }
+            } catch (err) {
+              hideLoading();
+              showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+              return;
+            }
+          }
+
+          localStorage.removeItem(LOGS_KEY);
+          await fetchAndRenderLogs(false);
+          showToast('Log aktivitas berhasil dibersihkan.', 'success');
         });
 
         // Tab 1: Tambah Aplikasi Baru & Kustomisasi Ikon Aplikasi Baru
@@ -3972,6 +4336,12 @@
         // Sinkronisasi otomatis dari Google Sheets saat aplikasi dibuka
         if (isCloudEnabled()) {
           syncFromCloud(true);
+        }
+
+        // Catat kunjungan portal sekali per sesi browser agar tidak duplikat saat refresh
+        if (!sessionStorage.getItem(VISIT_FLAG)) {
+          sessionStorage.setItem(VISIT_FLAG, '1');
+          recordUserAccess('VISIT_PORTAL', 'Membuka halaman utama Super App');
         }
       }
 
