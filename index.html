@@ -237,6 +237,70 @@
       transform: scale(0.94);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn-exit {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(254, 202, 202, 0.42);
+    }
+
+    .icon-btn-exit:hover {
+      background: rgba(220, 38, 38, 0.42);
+    }
+
+    /* Layar Penutup Saat Keluar Aplikasi */
+    .exit-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .exit-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .exit-icon-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: var(--primary-soft);
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .exit-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .exit-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.35rem;
+    }
+
     /* ===================================================================
        KONTEN UTAMA (DASHBOARD LAUNCHER)
        =================================================================== */
@@ -1374,6 +1438,22 @@
     </div>
   </div>
 
+  <!-- Layar Penutup Keluar Aplikasi -->
+  <div id="exit-screen" class="exit-screen hidden" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+    <div class="exit-card">
+      <div class="exit-icon-wrap" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </div>
+      <h2 id="exit-title" class="exit-title">Anda Telah Keluar</h2>
+      <p class="exit-desc">Terima kasih telah menggunakan SDN 1 Durian Payung Super App. Anda dapat menutup tab atau aplikasi ini sekarang.</p>
+      <button type="button" id="btn-reopen-app" class="btn btn-primary btn-full">Buka Kembali Aplikasi</button>
+    </div>
+  </div>
+
   <!-- =====================================================================
        BAGIAN 2: STRUKTUR HTML5 (index.html)
        ===================================================================== -->
@@ -1394,13 +1474,24 @@
             </div>
           </div>
 
-          <button type="button" id="btn-open-admin" class="icon-btn" title="Pengaturan Admin" aria-label="Buka Pengaturan Admin">
-            <!-- Ikon Pengaturan (Gear SVG) -->
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3"></circle>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-          </button>
+          <div class="header-actions">
+            <button type="button" id="btn-open-admin" class="icon-btn" title="Pengaturan Admin" aria-label="Buka Pengaturan Admin">
+              <!-- Ikon Pengaturan (Gear SVG) -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+
+            <button type="button" id="btn-exit-app" class="icon-btn icon-btn-exit" title="Keluar Aplikasi" aria-label="Keluar dari Aplikasi">
+              <!-- Ikon Keluar (Log Out SVG) -->
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -2740,17 +2831,65 @@
         document.getElementById('btn-open-admin').addEventListener('click', showAdminView);
         document.getElementById('btn-back-home').addEventListener('click', showHomeView);
 
+        // Tombol Keluar Aplikasi pada Header Utama
+        document.getElementById('btn-exit-app').addEventListener('click', async () => {
+          const ok = await askConfirm(
+            'Keluar Aplikasi?',
+            'Apakah Anda yakin ingin keluar dari ' + (config.identity.appName || 'SDN 1 Durian Payung Super App') + '?'
+          );
+          if (!ok) return;
+
+          // Bersihkan sesi admin aktif jika ada
+          if (isCloudEnabled() && adminToken) {
+            try {
+              await gasPost({ action: 'logout', token: adminToken });
+            } catch (_) {
+              // Abaikan error jaringan saat keluar
+            }
+          }
+          isAdminLoggedIn = false;
+          adminToken = '';
+          sessionStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(TOKEN_KEY);
+
+          // Coba tutup jendela/tab aplikasi, lalu tampilkan layar penutup sebagai fallback
+          window.close();
+          const exitScreen = document.getElementById('exit-screen');
+          if (exitScreen) exitScreen.classList.remove('hidden');
+        });
+
+        // Tombol Buka Kembali Aplikasi dari Layar Penutup
+        document.getElementById('btn-reopen-app').addEventListener('click', () => {
+          const exitScreen = document.getElementById('exit-screen');
+          if (exitScreen) exitScreen.classList.add('hidden');
+          showHomeView();
+          showToast('Selamat datang kembali!', 'info');
+        });
+
         // Klik & Aksesibilitas Keyboard pada Kartu Aplikasi
         ['tu', 'jurnal'].forEach((key) => {
           const card = document.getElementById('card-app-' + key);
-          if (!card) return;
-          card.addEventListener('click', () => launchExternalApp(key));
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
+          const btn = document.getElementById('btn-launch-' + key);
+
+          if (card) {
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('button')) return;
               launchExternalApp(key);
-            }
-          });
+            });
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                launchExternalApp(key);
+              }
+            });
+          }
+
+          if (btn) {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              launchExternalApp(key);
+            });
+          }
         });
 
         // Toggle Tampilkan/Sembunyikan Password
@@ -2763,35 +2902,36 @@
           });
         });
 
-        // Login Admin (Cloud GAS / Mode Lokal Salted SHA-256)
+        // Login Admin (Cloud GAS atau Lokal Salted SHA-256)
         document.getElementById('form-admin-login').addEventListener('submit', async (e) => {
           e.preventDefault();
           const username = document.getElementById('login-username').value.trim();
           const password = document.getElementById('login-password').value;
 
           if (!username || !password) {
-            showToast('Username dan password wajib diisi.', 'error');
+            showToast('Username dan password wajib diisi.', 'warning');
             return;
           }
 
           if (isCloudEnabled()) {
-            showLoading('Memverifikasi Login...', 'Memeriksa kredensial ke Google Sheets');
+            showLoading('Memverifikasi Admin...', 'Menghubungkan ke server Google Apps Script');
             try {
-              const res = await gasPost({
-                action: 'login',
-                username,
-                password
-              });
+              const res = await gasPost({ action: 'login', username, password });
               hideLoading();
+
               if (!res.ok) {
                 showToast(res.error || 'Username atau password salah.', 'error');
                 return;
               }
+
               isAdminLoggedIn = true;
               adminToken = res.token || '';
               sessionStorage.setItem(SESSION_KEY, 'true');
               sessionStorage.setItem(TOKEN_KEY, adminToken);
-              config.admin.username = res.username || username;
+
+              if (res.username) {
+                config.admin.username = res.username;
+              }
               if (res.data) {
                 const defaults = getDefaultConfig();
                 config.identity = Object.assign({}, defaults.identity, res.data.identity || {});
@@ -2801,21 +2941,22 @@
               saveConfig();
               renderHome();
               updateAdminAuthView();
-              showToast('Login berhasil. Selamat datang, ' + config.admin.username + '!', 'success');
+              showToast('Login admin berhasil (Cloud Google Sheets).', 'success');
+              return;
             } catch (err) {
               hideLoading();
               showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+              return;
             }
-            return;
           }
 
-          // Autentikasi Mode Lokal
-          const inputHash = hashLocalPassword(password, config.admin.salt);
-          if (username === config.admin.username && inputHash === config.admin.passwordHash) {
+          // Mode Lokal (LocalStorage Salted SHA-256)
+          const computedHash = hashLocalPassword(password, config.admin.salt);
+          if (username === config.admin.username && computedHash === config.admin.passwordHash) {
             isAdminLoggedIn = true;
             sessionStorage.setItem(SESSION_KEY, 'true');
             updateAdminAuthView();
-            showToast('Login berhasil (Mode Lokal).', 'success');
+            showToast('Login admin berhasil (Mode Lokal).', 'success');
           } else {
             showToast('Username atau password salah.', 'error');
           }
@@ -2823,6 +2964,9 @@
 
         // Logout Admin
         document.getElementById('btn-logout').addEventListener('click', async () => {
+          const ok = await askConfirm('Keluar dari Admin?', 'Anda akan keluar dari sesi administrator.');
+          if (!ok) return;
+
           if (isCloudEnabled() && adminToken) {
             try {
               await gasPost({ action: 'logout', token: adminToken });
@@ -2830,37 +2974,38 @@
               // Abaikan error jaringan saat logout
             }
           }
+
           isAdminLoggedIn = false;
           adminToken = '';
           sessionStorage.removeItem(SESSION_KEY);
           sessionStorage.removeItem(TOKEN_KEY);
           updateAdminAuthView();
-          showToast('Anda telah keluar dari panel admin.', 'info');
+          showToast('Anda telah keluar dari mode admin.', 'info');
         });
 
-        // Navigasi Tab Pengaturan Admin
-        document.querySelectorAll('.tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetTab = btn.getAttribute('data-tab');
+        // Navigasi Tab Admin
+        document.querySelectorAll('.tab-btn').forEach((tabBtn) => {
+          tabBtn.addEventListener('click', () => {
+            const targetTab = tabBtn.getAttribute('data-tab');
             document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
             document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
-            btn.classList.add('active');
+
+            tabBtn.classList.add('active');
             const panel = document.getElementById(targetTab);
             if (panel) panel.classList.remove('hidden');
           });
         });
 
-        // Tombol Pengaturan Menu 1 (TU & QR Hadir)
+        // Tab 1: Tombol Simpan, Tes Link & Reset untuk Kedua Sub-Aplikasi
         document.getElementById('btn-save-tu').addEventListener('click', () => handleSaveAppLink('tu'));
         document.getElementById('btn-test-tu').addEventListener('click', () => handleTestAppLink('tu'));
         document.getElementById('btn-reset-tu').addEventListener('click', () => handleResetAppLink('tu'));
 
-        // Tombol Pengaturan Menu 2 (Jurnal 7 KAIH)
         document.getElementById('btn-save-jurnal').addEventListener('click', () => handleSaveAppLink('jurnal'));
         document.getElementById('btn-test-jurnal').addEventListener('click', () => handleTestAppLink('jurnal'));
         document.getElementById('btn-reset-jurnal').addEventListener('click', () => handleResetAppLink('jurnal'));
 
-        // Unggah Logo File & Konversi Otomatis ke Base64
+        // Tab 2: Unggah Logo Sekolah (Base64 Terkompresi) & Reset Logo
         const logoFileInput = document.getElementById('set-logo-file');
         document.getElementById('btn-upload-logo').addEventListener('click', () => logoFileInput.click());
 
@@ -2868,52 +3013,58 @@
           const file = e.target.files && e.target.files[0];
           if (!file) return;
 
+          if (!/^image\/(png|jpeg|jpg|webp|svg\+xml)$/i.test(file.type)) {
+            showToast('Format file tidak didukung. Gunakan PNG, JPG, WEBP, atau SVG.', 'error');
+            logoFileInput.value = '';
+            return;
+          }
+
           if (file.size > 5 * 1024 * 1024) {
-            showToast('Ukuran gambar terlalu besar. Maksimal 5 MB.', 'error');
+            showToast('Ukuran gambar maksimal 5 MB.', 'error');
             logoFileInput.value = '';
             return;
           }
 
-          if (!file.type.startsWith('image/')) {
-            showToast('File harus berupa gambar (PNG, JPG, WEBP, atau SVG).', 'error');
-            logoFileInput.value = '';
-            return;
-          }
-
+          showLoading('Memproses Logo...', 'Mengonversi & mengompresi gambar ke Base64');
           try {
-            const base64Data = await compressImageToBase64(file);
+            const base64Data = await compressImageToBase64(file, 44000);
             tempLogoData = base64Data;
             renderLogoInto(document.getElementById('admin-logo-preview'), tempLogoData);
             updateLogoFileInfo(tempLogoData);
-            showToast('Logo berhasil dikonversi ke Base64. Tekan "Simpan Identitas & Tampilan" untuk menerapkan.', 'success');
+            hideLoading();
+            showToast('Logo berhasil dikonversi ke Base64. Klik "Simpan Identitas & Tampilan".', 'success');
           } catch (err) {
+            hideLoading();
             showToast(err.message || 'Gagal memproses gambar logo.', 'error');
           } finally {
             logoFileInput.value = '';
           }
         });
 
-        // Reset Logo ke Default
         document.getElementById('btn-reset-logo').addEventListener('click', () => {
           tempLogoData = '';
-          logoFileInput.value = '';
           renderLogoInto(document.getElementById('admin-logo-preview'), '');
           updateLogoFileInfo('');
-          showToast('Logo dikembalikan ke default. Jangan lupa simpan perubahan.', 'info');
+          showToast('Logo dikembalikan ke bawaan. Klik "Simpan Identitas & Tampilan" untuk menerapkan.', 'info');
         });
 
-        // Swatch Warna Tema
+        // Pemilih Warna Tema (Swatch & Color Picker)
         const colorPicker = document.getElementById('set-primary-color');
-        document.querySelectorAll('.swatch-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const hex = btn.dataset.color;
-            colorPicker.value = hex;
-            highlightColorSwatch(hex);
+        document.querySelectorAll('.swatch-btn').forEach((swatch) => {
+          swatch.addEventListener('click', () => {
+            const hex = swatch.getAttribute('data-color');
+            if (isValidHexColor(hex)) {
+              colorPicker.value = hex;
+              highlightColorSwatch(hex);
+              applyThemeColor(hex);
+            }
           });
         });
 
-        colorPicker.addEventListener('input', (e) => {
-          highlightColorSwatch(e.target.value);
+        colorPicker.addEventListener('input', () => {
+          const hex = colorPicker.value;
+          highlightColorSwatch(hex);
+          applyThemeColor(hex);
         });
 
         // Simpan Identitas & Tampilan
@@ -2923,21 +3074,21 @@
           const appDesc = document.getElementById('set-app-desc').value.trim();
           const footerInfo = document.getElementById('set-footer-info').value.trim();
           const primaryColor = document.getElementById('set-primary-color').value;
-          const menuLayout = document.getElementById('set-menu-layout').value;
+          const menuLayout = document.getElementById('set-menu-layout').value === 'list' ? 'list' : 'grid';
 
           if (!schoolName || !appName) {
-            showToast('Nama sekolah dan nama aplikasi wajib diisi.', 'error');
+            showToast('Nama sekolah dan nama aplikasi tidak boleh kosong.', 'error');
             return;
           }
 
-          const identityPayload = {
+          const newIdentity = {
             schoolName,
             appName,
             appDesc: appDesc || 'Portal Layanan Digital Sekolah',
             footerInfo: footerInfo || 'Portal Layanan Digital Sekolah',
-            logoData: tempLogoData || '',
+            logoData: tempLogoData !== null ? tempLogoData : (config.identity.logoData || ''),
             primaryColor: isValidHexColor(primaryColor) ? primaryColor : '#0F2557',
-            menuLayout: menuLayout === 'list' ? 'list' : 'grid'
+            menuLayout
           };
 
           if (isCloudEnabled()) {
@@ -2946,11 +3097,11 @@
               const res = await gasPost({
                 action: 'saveIdentity',
                 token: adminToken,
-                identity: identityPayload
+                identity: newIdentity
               });
               hideLoading();
               if (!res.ok) {
-                showToast(res.error || 'Gagal menyimpan ke Google Sheets.', 'error');
+                showToast(res.error || 'Gagal menyimpan identitas ke Google Sheets.', 'error');
                 return;
               }
             } catch (err) {
@@ -2960,93 +3111,101 @@
             }
           }
 
-          config.identity = identityPayload;
-
+          config.identity = newIdentity;
           if (saveConfig()) {
             renderHome();
-            showToast('Identitas sekolah dan tampilan berhasil diperbarui.', 'success');
+            updateLogoFileInfo(config.identity.logoData);
+            showToast('Identitas & tampilan berhasil disimpan.', 'success');
           }
         });
 
-        // Ubah Username & Password Admin (Salted SHA-256)
+        // Tab 3: Ubah Username & Password Admin
         document.getElementById('form-change-credentials').addEventListener('submit', async (e) => {
           e.preventDefault();
-          const curPw = document.getElementById('sec-current-pw').value;
-          const newUser = document.getElementById('sec-new-user').value.trim();
-          const newPw = document.getElementById('sec-new-pw').value;
-          const confirmPw = document.getElementById('sec-confirm-pw').value;
+          const currentPassword = document.getElementById('sec-current-pw').value;
+          const newUsername = document.getElementById('sec-new-user').value.trim();
+          const newPassword = document.getElementById('sec-new-pw').value;
+          const confirmPassword = document.getElementById('sec-confirm-pw').value;
 
-          if (newUser.length < 3) {
+          if (newUsername.length < 3) {
             showToast('Username baru minimal 3 karakter.', 'error');
             return;
           }
-          if (newPw.length < 6) {
+          if (newPassword.length < 6) {
             showToast('Password baru minimal 6 karakter.', 'error');
             return;
           }
-          if (newPw !== confirmPw) {
+          if (newPassword !== confirmPassword) {
             showToast('Konfirmasi password baru tidak cocok.', 'error');
             return;
           }
 
           if (isCloudEnabled()) {
-            showLoading('Memperbarui Kredensial...', 'Menghash password dengan Salted SHA-256 di server');
+            showLoading('Memperbarui Kredensial...', 'Mengenkripsi password (Salted SHA-256) di server');
             try {
               const res = await gasPost({
                 action: 'changeCredentials',
                 token: adminToken,
-                currentPassword: curPw,
-                newUsername: newUser,
-                newPassword: newPw
+                currentPassword,
+                newUsername,
+                newPassword
               });
               hideLoading();
               if (!res.ok) {
-                showToast(res.error || 'Gagal mengubah kredensial.', 'error');
+                showToast(res.error || 'Gagal mengganti kredensial.', 'error');
                 return;
               }
-              config.admin.username = newUser;
+
+              config.admin.username = newUsername;
+              const localSalt = generateLocalSalt();
+              config.admin.salt = localSalt;
+              config.admin.passwordHash = hashLocalPassword(newPassword, localSalt);
               saveConfig();
+
               document.getElementById('form-change-credentials').reset();
-              document.getElementById('sec-new-user').value = newUser;
-              showToast('Username & password baru tersimpan aman (Salted SHA-256) di Google Sheets.', 'success');
+              document.getElementById('sec-new-user').value = newUsername;
+              showToast('Username dan password baru berhasil disimpan di Cloud.', 'success');
+              return;
             } catch (err) {
               hideLoading();
               showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+              return;
             }
-            return;
           }
 
-          // Mode Lokal (Salted SHA-256)
-          const curHash = hashLocalPassword(curPw, config.admin.salt);
-          if (curHash !== config.admin.passwordHash) {
+          // Mode Lokal
+          const currentHash = hashLocalPassword(currentPassword, config.admin.salt);
+          if (currentHash !== config.admin.passwordHash) {
             showToast('Password saat ini tidak sesuai.', 'error');
             return;
           }
 
           const newSalt = generateLocalSalt();
-          config.admin.username = newUser;
-          config.admin.salt = newSalt;
-          config.admin.passwordHash = hashLocalPassword(newPw, newSalt);
+          config.admin = {
+            username: newUsername,
+            salt: newSalt,
+            passwordHash: hashLocalPassword(newPassword, newSalt)
+          };
 
           if (saveConfig()) {
             document.getElementById('form-change-credentials').reset();
-            document.getElementById('sec-new-user').value = newUser;
-            showToast('Username dan password admin berhasil diperbarui (Salted SHA-256).', 'success');
+            document.getElementById('sec-new-user').value = newUsername;
+            showToast('Username dan password baru berhasil disimpan (Salted SHA-256).', 'success');
           }
         });
 
-        // Pengaturan Database Cloud (Google Apps Script)
+        // Tab 4: Database Cloud (Google Apps Script)
         document.getElementById('btn-save-gas').addEventListener('click', async () => {
-          const urlVal = document.getElementById('set-gas-url').value.trim();
-          if (!isValidHttpUrl(urlVal)) {
+          const url = document.getElementById('set-gas-url').value.trim();
+          if (!isValidHttpUrl(url)) {
             showToast('Masukkan URL Web App Google Apps Script yang valid (https://...).', 'error');
             return;
           }
 
-          showLoading('Menguji Koneksi...', 'Menghubungi Google Apps Script');
+          showLoading('Menguji Koneksi Cloud...', 'Menghubungkan ke Google Apps Script');
           try {
-            const sep = urlVal.includes('?') ? '&' : '?';
-            const res = await fetch(urlVal + sep + 'action=ping&t=' + Date.now());
+            const sep = url.includes('?') ? '&' : '?';
+            const res = await fetch(url + sep + 'action=ping&t=' + Date.now());
             const json = await res.json();
             hideLoading();
 
@@ -3054,17 +3213,10 @@
               throw new Error((json && json.error) || 'Respon server tidak valid.');
             }
 
-            localStorage.setItem(GAS_URL_KEY, urlVal);
+            localStorage.setItem(GAS_URL_KEY, url);
             await syncFromCloud(true);
-
-            // Minta login ulang agar mendapatkan Session Token resmi dari server GAS
-            isAdminLoggedIn = false;
-            adminToken = '';
-            sessionStorage.removeItem(SESSION_KEY);
-            sessionStorage.removeItem(TOKEN_KEY);
-
-            showToast('Berhasil terhubung ke Google Sheets! Silakan login ulang dengan akun admin Cloud.', 'success');
-            updateAdminAuthView();
+            populateAdminForms();
+            showToast('Berhasil terhubung ke Google Sheets!', 'success');
           } catch (err) {
             hideLoading();
             showToast('Koneksi gagal: ' + err.message, 'error');
@@ -3073,10 +3225,10 @@
 
         document.getElementById('btn-sync-gas').addEventListener('click', async () => {
           if (!isCloudEnabled()) {
-            showToast('URL Google Apps Script belum diatur.', 'warning');
+            showToast('URL Google Apps Script belum disimpan.', 'warning');
             return;
           }
-          showLoading('Menyinkronkan...', 'Mengambil data terbaru dari Google Sheets');
+          showLoading('Menyinkronkan Data...', 'Mengambil konfigurasi terbaru dari Google Sheets');
           await syncFromCloud(false);
           hideLoading();
         });
@@ -3084,21 +3236,18 @@
         document.getElementById('btn-disconnect-gas').addEventListener('click', async () => {
           const ok = await askConfirm(
             'Putuskan Koneksi Cloud?',
-            'Aplikasi akan kembali menggunakan penyimpanan lokal browser (LocalStorage) pada perangkat ini.'
+            'Aplikasi akan kembali menggunakan penyimpanan lokal perangkat ini.'
           );
           if (!ok) return;
 
           localStorage.removeItem(GAS_URL_KEY);
-          adminToken = '';
-          sessionStorage.removeItem(TOKEN_KEY);
           populateAdminForms();
-          showToast('Koneksi Google Sheets diputuskan. Kembali ke Mode Lokal.', 'info');
+          showToast('Koneksi kustom diputuskan.', 'info');
         });
 
-        // Export Backup JSON
+        // Tab 5: Backup ke JSON
         document.getElementById('btn-export-json').addEventListener('click', () => {
           try {
-            // Ekspor konfigurasi tanpa menyertakan password mentah demi keamanan file backup
             const exportPayload = {
               app: 'SDN 1 Durian Payung Super App',
               version: APP_VERSION,
@@ -3110,19 +3259,18 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'sdn1-durian-payung-config.json';
+            a.download = 'backup-sdn1-durian-payung-' + new Date().toISOString().slice(0, 10) + '.json';
             document.body.appendChild(a);
             a.click();
             a.remove();
             URL.revokeObjectURL(url);
-            showToast('File backup JSON berhasil diunduh.', 'success');
+            showToast('Backup konfigurasi berhasil diunduh.', 'success');
           } catch (err) {
-            console.error(err);
-            showToast('Gagal membuat file backup.', 'error');
+            showToast('Gagal mengekspor konfigurasi: ' + err.message, 'error');
           }
         });
 
-        // Import Konfigurasi dari JSON
+        // Tab 5: Import dari JSON
         const importInput = document.getElementById('input-import-json');
         document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
 
@@ -3131,54 +3279,45 @@
           if (!file) return;
 
           const reader = new FileReader();
-          reader.onload = async function (ev) {
+          reader.onload = async (ev) => {
             try {
-              const imported = JSON.parse(ev.target.result);
-              if (!imported || typeof imported !== 'object' || !imported.identity || !imported.apps) {
-                throw new Error('Struktur file JSON tidak sesuai.');
+              const parsed = JSON.parse(ev.target.result);
+              if (!parsed || typeof parsed !== 'object' || (!parsed.identity && !parsed.apps)) {
+                throw new Error('Struktur file backup JSON tidak valid.');
               }
 
-              // Validasi URL pada file import
-              ['tu', 'jurnal'].forEach((k) => {
-                if (imported.apps[k] && imported.apps[k].url && !isValidHttpUrl(imported.apps[k].url)) {
-                  imported.apps[k].url = '';
-                }
-              });
-
               const defaults = getDefaultConfig();
-              const newIdentity = Object.assign({}, defaults.identity, imported.identity);
-              const newApps = {
-                tu: Object.assign({}, defaults.apps.tu, imported.apps.tu || {}),
-                jurnal: Object.assign({}, defaults.apps.jurnal, imported.apps.jurnal || {})
+              const importedIdentity = Object.assign({}, defaults.identity, parsed.identity || {});
+              const importedApps = {
+                tu: Object.assign({}, defaults.apps.tu, (parsed.apps && parsed.apps.tu) || {}),
+                jurnal: Object.assign({}, defaults.apps.jurnal, (parsed.apps && parsed.apps.jurnal) || {})
               };
 
               if (isCloudEnabled()) {
-                showLoading('Mengimpor ke Cloud...', 'Menyimpan konfigurasi JSON ke Google Sheets');
+                showLoading('Mengimpor ke Cloud...', 'Menyimpan data backup ke Google Sheets');
                 const res = await gasPost({
                   action: 'importConfig',
                   token: adminToken,
-                  identity: newIdentity,
-                  apps: newApps
+                  identity: importedIdentity,
+                  apps: importedApps
                 });
                 hideLoading();
                 if (!res.ok) {
-                  showToast(res.error || 'Gagal mengimpor ke Google Sheets.', 'error');
+                  showToast(res.error || 'Gagal mengimpor konfigurasi ke Google Sheets.', 'error');
                   return;
                 }
               }
 
-              config.identity = newIdentity;
-              config.apps = newApps;
-
+              config.identity = importedIdentity;
+              config.apps = importedApps;
               if (saveConfig()) {
                 populateAdminForms();
                 renderHome();
-                showToast('Konfigurasi berhasil diimpor dari file JSON.', 'success');
+                showToast('Konfigurasi berhasil diimpor.', 'success');
               }
             } catch (err) {
               hideLoading();
-              console.error(err);
-              showToast('File JSON tidak valid atau rusak.', 'error');
+              showToast('Gagal mengimpor file JSON: ' + err.message, 'error');
             } finally {
               importInput.value = '';
             }
@@ -3186,21 +3325,21 @@
           reader.readAsText(file);
         });
 
-        // Reset Pabrik (Semua Pengaturan)
+        // Tab 5: Reset Semua ke Pengaturan Awal
         document.getElementById('btn-factory-reset').addEventListener('click', async () => {
           const ok = await askConfirm(
             'Reset Semua Pengaturan?',
-            'Seluruh tautan aplikasi, logo, dan tema akan kembali ke setelan awal. Lanjutkan?'
+            'Seluruh tautan aplikasi, identitas sekolah, logo, dan tema akan dikembalikan ke pengaturan awal.'
           );
           if (!ok) return;
 
           if (isCloudEnabled()) {
-            showLoading('Mereset Cloud...', 'Mengembalikan setelan awal di Google Sheets');
+            showLoading('Mereset Pengaturan...', 'Mengembalikan setelan awal di Google Sheets');
             try {
               const res = await gasPost({ action: 'factoryReset', token: adminToken });
               hideLoading();
               if (!res.ok) {
-                showToast(res.error || 'Gagal mereset di Google Sheets.', 'error');
+                showToast(res.error || 'Gagal mereset konfigurasi di Google Sheets.', 'error');
                 return;
               }
             } catch (err) {
@@ -3211,76 +3350,74 @@
           }
 
           config = getDefaultConfig();
-          localStorage.removeItem(STORAGE_KEY);
+          saveConfig();
           populateAdminForms();
           renderHome();
-          showToast('Seluruh pengaturan telah dikembalikan ke awal.', 'info');
+          showToast('Seluruh konfigurasi berhasil dikembalikan ke pengaturan awal.', 'info');
         });
       }
 
       /* -------------------------------------------------------------------
-         8B. INISIALISASI PWA (SERVICE WORKER & TOMBOL INSTALASI ANDROID)
+         9. KELENGKAPAN PWA (SERVICE WORKER & TOMBOL INSTAL ANDROID)
          ------------------------------------------------------------------- */
-      let deferredInstallPrompt = null;
+      let deferredPwaPrompt = null;
 
-      function initPWA() {
-        const banner = document.getElementById('pwa-install-banner');
-        const installBtn = document.getElementById('btn-pwa-install');
-
-        // Registrasi Service Worker (hanya berjalan pada HTTPS atau localhost)
-        const isSecureOrigin = window.location.protocol === 'https:' ||
-          window.location.hostname === 'localhost' ||
-          window.location.hostname === '127.0.0.1';
-
-        if ('serviceWorker' in navigator && isSecureOrigin) {
-          window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch((err) => {
-              console.warn('Registrasi Service Worker dilewati:', err.message);
-            });
+      function initPwa() {
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.warn('Registrasi Service Worker dilewati:', err);
           });
         }
 
-        // Tangkap event beforeinstallprompt untuk menampilkan tombol "Pasang"
+        const banner = document.getElementById('pwa-install-banner');
+        const btnInstall = document.getElementById('btn-pwa-install');
+
         window.addEventListener('beforeinstallprompt', (e) => {
           e.preventDefault();
-          deferredInstallPrompt = e;
+          deferredPwaPrompt = e;
           if (banner) banner.classList.remove('hidden');
         });
 
-        if (installBtn) {
-          installBtn.addEventListener('click', async () => {
-            if (!deferredInstallPrompt) return;
-            deferredInstallPrompt.prompt();
-            const choice = await deferredInstallPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') {
-              showToast('Aplikasi sedang dipasang ke layar utama HP...', 'success');
-            }
-            deferredInstallPrompt = null;
+        if (btnInstall) {
+          btnInstall.addEventListener('click', async () => {
+            if (!deferredPwaPrompt) return;
+            deferredPwaPrompt.prompt();
+            const choice = await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
             if (banner) banner.classList.add('hidden');
+            if (choice && choice.outcome === 'accepted') {
+              showToast('Aplikasi sedang dipasang ke layar utama HP Anda.', 'success');
+            }
           });
         }
 
         window.addEventListener('appinstalled', () => {
-          deferredInstallPrompt = null;
+          deferredPwaPrompt = null;
           if (banner) banner.classList.add('hidden');
           showToast('SDN 1 Durian Payung Super App berhasil dipasang!', 'success');
         });
       }
 
       /* -------------------------------------------------------------------
-         9. INISIALISASI APLIKASI
+         10. INISIALISASI APLIKASI
          ------------------------------------------------------------------- */
-      document.addEventListener('DOMContentLoaded', () => {
-        renderHome();
+      function initApp() {
         initEventListeners();
-        initPWA();
-        // Sinkronisasi otomatis di latar belakang jika terhubung ke Google Sheets
+        initPwa();
+        renderHome();
+        setInterval(updateDateTime, 15000);
+
+        // Sinkronisasi otomatis dari Google Sheets saat aplikasi dibuka
         if (isCloudEnabled()) {
           syncFromCloud(true);
         }
-        // Perbarui jam & tanggal otomatis setiap 15 detik
-        setInterval(updateDateTime, 15000);
-      });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
     })();
   </script>
 </body>
