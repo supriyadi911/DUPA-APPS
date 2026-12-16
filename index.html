@@ -534,6 +534,108 @@
       box-shadow: 0 8px 18px rgba(249, 115, 22, 0.25);
     }
 
+    .app-icon-squircle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+
+    .app-icon-squircle.is-custom-img {
+      background: #FFFFFF;
+      padding: 5px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* Pemilih Ikon Aplikasi di Panel Admin */
+    .icon-editor-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .icon-editor-top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .icon-preview-squircle {
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(15, 37, 87, 0.16);
+      overflow: hidden;
+    }
+
+    .icon-preview-squircle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .icon-preview-squircle.is-custom-img {
+      background: #FFFFFF !important;
+      padding: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .icon-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.45rem;
+    }
+
+    .icon-preset-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-preset-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary-color);
+    }
+
+    .icon-preset-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(15, 37, 87, 0.14);
+    }
+
+    .add-app-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .add-app-bar-info {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
     .app-card-body {
       display: flex;
       flex-direction: column;
@@ -1514,62 +1616,11 @@
         <section aria-label="Daftar Layanan Aplikasi">
           <div class="section-header">
             <h3 class="section-title">Layanan Digital Sekolah</h3>
-            <span class="section-count">2 Aplikasi</span>
+            <span id="section-apps-count" class="section-count">2 Aplikasi</span>
           </div>
 
           <div id="apps-grid" class="apps-grid">
-            <!-- Kartu Menu 1: Manajemen TU & QR Hadir -->
-            <article id="card-app-tu" class="app-card" tabindex="0" role="button" aria-label="Buka Manajemen TU & QR Hadir">
-              <span id="dot-app-tu" class="app-status-dot unconfigured" title="Status konfigurasi"></span>
-              <div class="app-icon-squircle icon-tu" aria-hidden="true">
-                <!-- Ikon SVG Clipboard & QR -->
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                  <path d="M14 14h3v3h-3z"></path>
-                  <path d="M18 18h3v3h-3z"></path>
-                  <path d="M14 21h2"></path>
-                  <path d="M21 14v2"></path>
-                </svg>
-              </div>
-              <div class="app-card-body">
-                <h4 id="title-app-tu" class="app-card-title">Manajemen TU &amp; QR Hadir</h4>
-                <p id="desc-app-tu" class="app-card-desc">Sistem Administrasi dan Kehadiran Sekolah</p>
-                <button type="button" id="btn-launch-tu" class="app-launch-btn">
-                  <span>Buka Aplikasi</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </button>
-              </div>
-            </article>
-
-            <!-- Kartu Menu 2: Jurnal 7 KAIH -->
-            <article id="card-app-jurnal" class="app-card" tabindex="0" role="button" aria-label="Buka Jurnal 7 KAIH">
-              <span id="dot-app-jurnal" class="app-status-dot unconfigured" title="Status konfigurasi"></span>
-              <div class="app-icon-squircle icon-jurnal" aria-hidden="true">
-                <!-- Ikon SVG Book Open -->
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-                </svg>
-              </div>
-              <div class="app-card-body">
-                <h4 id="title-app-jurnal" class="app-card-title">Jurnal 7 KAIH</h4>
-                <p id="desc-app-jurnal" class="app-card-desc">Jurnal Pembiasaan dan Aktivitas Harian</p>
-                <button type="button" id="btn-launch-jurnal" class="app-launch-btn">
-                  <span>Buka Aplikasi</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                    <polyline points="15 3 21 3 21 9"></polyline>
-                    <line x1="10" y1="14" x2="21" y2="3"></line>
-                  </svg>
-                </button>
-              </div>
-            </article>
+            <!-- Kartu Sub-Aplikasi dirender secara dinamis melalui JavaScript -->
           </div>
 
           <!-- Informasi Singkat -->
@@ -1704,81 +1755,73 @@
 
           <!-- ================= TAB 1: PENGATURAN LINK SUB APLIKASI ================= -->
           <div id="tab-links" class="tab-panel">
-            <!-- Form Menu 1: Manajemen TU & QR Hadir -->
-            <div class="settings-card">
+            <!-- Bar Tambah Aplikasi Baru -->
+            <div class="add-app-bar">
+              <span id="admin-apps-summary" class="add-app-bar-info">Kelola daftar tautan aplikasi sekolah</span>
+              <button type="button" id="btn-toggle-add-app" class="btn btn-primary" style="min-height:40px; padding:0.5rem 0.95rem;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>Tambah Aplikasi Baru</span>
+              </button>
+            </div>
+
+            <!-- Form Tambah Sub-Aplikasi Baru (Tampil saat tombol diklik) -->
+            <div id="add-app-card" class="settings-card hidden" style="border: 1.5px solid var(--primary-light);">
               <div class="settings-card-header">
-                <h3 class="settings-card-title">1. Manajemen TU &amp; QR Hadir</h3>
-                <span id="badge-status-tu" class="status-badge warn">Belum Diatur</span>
+                <h3 class="settings-card-title">Tambah Link Aplikasi Baru</h3>
+                <button type="button" id="btn-cancel-add-app" class="btn btn-outline" style="min-height:34px; padding:0.3rem 0.7rem; font-size:0.76rem;">Tutup</button>
               </div>
 
               <div class="form-group">
-                <label for="tu-name" class="form-label">Nama Aplikasi</label>
-                <input type="text" id="tu-name" class="form-input" maxlength="60" placeholder="Manajemen TU & QR Hadir">
+                <label for="new-app-name" class="form-label">Nama Aplikasi</label>
+                <input type="text" id="new-app-name" class="form-input" maxlength="60" placeholder="Contoh: Perpustakaan Digital / E-Rapor">
               </div>
 
               <div class="form-group">
-                <label for="tu-desc" class="form-label">Deskripsi Singkat</label>
-                <input type="text" id="tu-desc" class="form-input" maxlength="100" placeholder="Sistem Administrasi dan Kehadiran Sekolah">
+                <label for="new-app-desc" class="form-label">Deskripsi Singkat</label>
+                <input type="text" id="new-app-desc" class="form-input" maxlength="100" placeholder="Contoh: Layanan Buku dan Literasi Sekolah">
               </div>
 
               <div class="form-group">
-                <label for="tu-url" class="form-label">URL Aplikasi Eksternal</label>
-                <input type="url" id="tu-url" class="form-input" placeholder="https://contoh-aplikasi-tu.sch.id">
+                <label for="new-app-url" class="form-label">URL Aplikasi Eksternal</label>
+                <input type="url" id="new-app-url" class="form-input" placeholder="https://contoh-aplikasi.sch.id">
                 <span class="form-hint">Hanya mengizinkan tautan dengan protokol http:// atau https://</span>
+              </div>
+
+              <!-- Pengaturan Ikon Aplikasi Baru -->
+              <div class="icon-editor-box" id="new-app-icon-editor">
+                <label class="form-label" style="margin-bottom:0.55rem;">Ikon Aplikasi (Preset / Unggah Gambar)</label>
+                <div class="icon-editor-top">
+                  <div id="new-app-icon-preview" class="icon-preview-squircle"></div>
+                  <div style="flex:1; min-width:0;">
+                    <input type="file" id="new-app-icon-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden">
+                    <div class="btn-row" style="margin-top:0;">
+                      <button type="button" id="btn-new-app-upload-icon" class="btn btn-secondary" style="min-height:36px; padding:0.4rem 0.75rem; font-size:0.76rem;">Unggah Ikon</button>
+                      <input type="color" id="new-app-icon-color" class="color-picker-input" value="#1D4ED8" title="Warna latar ikon preset">
+                    </div>
+                    <span id="new-app-icon-hint" class="form-hint">Pilih ikon di bawah atau unggah gambar kustom.</span>
+                  </div>
+                </div>
+                <div id="new-app-preset-grid" class="icon-preset-grid"></div>
               </div>
 
               <div class="switch-row">
                 <span class="switch-label">Status Aplikasi Aktif</span>
                 <label class="switch">
-                  <input type="checkbox" id="tu-active" checked>
+                  <input type="checkbox" id="new-app-active" checked>
                   <span class="slider"></span>
                 </label>
               </div>
 
               <div class="btn-row">
-                <button type="button" id="btn-save-tu" class="btn btn-primary">Simpan</button>
-                <button type="button" id="btn-test-tu" class="btn btn-secondary">Tes Link</button>
-                <button type="button" id="btn-reset-tu" class="btn btn-outline">Reset</button>
+                <button type="button" id="btn-submit-new-app" class="btn btn-primary btn-full">Tambahkan &amp; Simpan Aplikasi</button>
               </div>
             </div>
 
-            <!-- Form Menu 2: Jurnal 7 KAIH -->
-            <div class="settings-card">
-              <div class="settings-card-header">
-                <h3 class="settings-card-title">2. Jurnal 7 KAIH</h3>
-                <span id="badge-status-jurnal" class="status-badge warn">Belum Diatur</span>
-              </div>
-
-              <div class="form-group">
-                <label for="jurnal-name" class="form-label">Nama Aplikasi</label>
-                <input type="text" id="jurnal-name" class="form-input" maxlength="60" placeholder="Jurnal 7 KAIH">
-              </div>
-
-              <div class="form-group">
-                <label for="jurnal-desc" class="form-label">Deskripsi Singkat</label>
-                <input type="text" id="jurnal-desc" class="form-input" maxlength="100" placeholder="Jurnal Pembiasaan dan Aktivitas Harian">
-              </div>
-
-              <div class="form-group">
-                <label for="jurnal-url" class="form-label">URL Aplikasi Eksternal</label>
-                <input type="url" id="jurnal-url" class="form-input" placeholder="https://contoh-jurnal-7kaih.sch.id">
-                <span class="form-hint">Hanya mengizinkan tautan dengan protokol http:// atau https://</span>
-              </div>
-
-              <div class="switch-row">
-                <span class="switch-label">Status Aplikasi Aktif</span>
-                <label class="switch">
-                  <input type="checkbox" id="jurnal-active" checked>
-                  <span class="slider"></span>
-                </label>
-              </div>
-
-              <div class="btn-row">
-                <button type="button" id="btn-save-jurnal" class="btn btn-primary">Simpan</button>
-                <button type="button" id="btn-test-jurnal" class="btn btn-secondary">Tes Link</button>
-                <button type="button" id="btn-reset-jurnal" class="btn btn-outline">Reset</button>
-              </div>
-            </div>
+            <!-- Daftar Kartu Pengaturan Semua Aplikasi (Dirender Dinamis) -->
+            <div id="admin-apps-list"></div>
           </div>
 
           <!-- ================= TAB 2: IDENTITAS SEKOLAH & TAMPILAN ================= -->
@@ -1999,17 +2042,138 @@
       const GAS_URL_KEY = 'sdn1_durian_payung_gas_url';
       const SESSION_KEY = 'sdn1_durian_payung_admin_session';
       const TOKEN_KEY   = 'sdn1_durian_payung_admin_token';
-      const APP_VERSION = '1.1.0';
+      const APP_VERSION = '1.2.0';
+
+      // Koleksi Ikon SVG Preset untuk Kartu Sub-Aplikasi
+      const APP_ICON_PRESETS = {
+        qr: {
+          label: 'QR & TU',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3z"></path><path d="M18 18h3v3h-3z"></path><path d="M14 21h2"></path><path d="M21 14v2"></path></svg>'
+        },
+        book: {
+          label: 'Buku / Jurnal',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>'
+        },
+        school: {
+          label: 'Sekolah',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>'
+        },
+        clipboard: {
+          label: 'Absensi / Tugas',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><path d="M9 14l2 2 4-4"></path></svg>'
+        },
+        calendar: {
+          label: 'Jadwal',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'
+        },
+        users: {
+          label: 'Siswa / Guru',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>'
+        },
+        chart: {
+          label: 'Nilai / Rapor',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>'
+        },
+        globe: {
+          label: 'Website',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>'
+        },
+        video: {
+          label: 'E-Learning',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>'
+        },
+        award: {
+          label: 'Prestasi',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>'
+        },
+        mail: {
+          label: 'Surat / Info',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>'
+        },
+        folder: {
+          label: 'Arsip',
+          svg: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>'
+        }
+      };
 
       // Logo SVG bawaan (Perisai Sekolah Modern) agar selalu tampil tajam tanpa ketergantungan gambar eksternal
       const DEFAULT_LOGO_SVG = `
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M32 4L8 14V30C8 45.4 18.2 57.6 32 61C45.8 57.6 56 45.4 56 30V14L32 4Z" fill="#0F2557"/>
-          <path d="M32 9L13 17V30C13 42.4 21.1 52.3 32 55.4C42.9 52.3 51 42.4 51 30V17L32 9Z" fill="#1E56A0"/>
-          <path d="M21 25H43V29H21V25ZM24 32H40V36H24V32ZM28 39H36V43H28V39Z" fill="#FFFFFF"/>
-          <circle cx="32" cy="19" r="3.5" fill="#F97316"/>
+          <path d="M32 4L8 14V30C8 45.5 18.2 58.2 32 62C45.8 58.2 56 45.5 56 30V14L32 4Z" fill="#0F2557"/>
+          <path d="M32 9L13 17V30C13 42.5 21.1 52.8 32 56.2C42.9 52.8 51 42.5 51 30V17L32 9Z" fill="#1E56A0"/>
+          <path d="M21 27H43V31H21V27ZM24 34H40V38H24V34ZM27 41H37V45H27V41Z" fill="#FFFFFF"/>
+          <circle cx="32" cy="20" r="4" fill="#F97316"/>
         </svg>
       `;
+
+      function getDefaultAppsList() {
+        return [
+          {
+            id: 'tu',
+            name: 'Manajemen TU & QR Hadir',
+            desc: 'Sistem Administrasi dan Kehadiran Sekolah',
+            url: '',
+            active: true,
+            iconType: 'preset',
+            iconPreset: 'qr',
+            iconColor: '#0F2557',
+            iconData: ''
+          },
+          {
+            id: 'jurnal',
+            name: 'Jurnal 7 KAIH',
+            desc: 'Jurnal Pembiasaan dan Aktivitas Harian',
+            url: '',
+            active: true,
+            iconType: 'preset',
+            iconPreset: 'book',
+            iconColor: '#F97316',
+            iconData: ''
+          }
+        ];
+      }
+
+      /**
+       * Menormalisasi format daftar aplikasi (mendukung format Array baru maupun objek lama { tu, jurnal })
+       */
+      function normalizeAppsList(appsList, legacyAppsObj) {
+        const defaults = getDefaultAppsList();
+        let source = [];
+
+        if (Array.isArray(appsList) && appsList.length > 0) {
+          source = appsList;
+        } else if (legacyAppsObj && typeof legacyAppsObj === 'object') {
+          if (legacyAppsObj.tu) source.push(Object.assign({ id: 'tu' }, defaults[0], legacyAppsObj.tu));
+          if (legacyAppsObj.jurnal) source.push(Object.assign({ id: 'jurnal' }, defaults[1], legacyAppsObj.jurnal));
+        }
+
+        if (source.length === 0) return defaults;
+
+        return source.map((item, idx) => {
+          const fallback = item && item.id === 'jurnal' ? defaults[1] : defaults[0];
+          const id = (item && item.id) ? String(item.id) : ('app_' + (idx + 1));
+          const iconPreset = (item && item.iconPreset && APP_ICON_PRESETS[item.iconPreset])
+            ? item.iconPreset
+            : (id === 'jurnal' ? 'book' : (id === 'tu' ? 'qr' : 'globe'));
+          const iconColor = (item && isValidHexColor(item.iconColor))
+            ? item.iconColor
+            : (id === 'jurnal' ? '#F97316' : '#0F2557');
+          const iconData = (item && typeof item.iconData === 'string') ? item.iconData : '';
+          const iconType = (item && item.iconType === 'custom' && iconData) ? 'custom' : 'preset';
+
+          return {
+            id,
+            name: (item && item.name) ? String(item.name) : fallback.name,
+            desc: (item && item.desc) ? String(item.desc) : 'Layanan Digital Sekolah',
+            url: (item && item.url) ? String(item.url) : '',
+            active: item && item.active !== undefined ? Boolean(item.active) : true,
+            iconType,
+            iconPreset,
+            iconColor,
+            iconData
+          };
+        });
+      }
 
       function getDefaultConfig() {
         const defaultSalt = 'sdn1dp_local_salt_v1';
@@ -2023,20 +2187,7 @@
             primaryColor: '#0F2557',
             menuLayout: 'grid' // 'grid' atau 'list'
           },
-          apps: {
-            tu: {
-              name: 'Manajemen TU & QR Hadir',
-              desc: 'Sistem Administrasi dan Kehadiran Sekolah',
-              url: '',
-              active: true
-            },
-            jurnal: {
-              name: 'Jurnal 7 KAIH',
-              desc: 'Jurnal Pembiasaan dan Aktivitas Harian',
-              url: '',
-              active: true
-            }
-          },
+          appsList: getDefaultAppsList(),
           admin: {
             username: 'admin',
             salt: defaultSalt,
@@ -2135,6 +2286,8 @@
       let isAdminLoggedIn = sessionStorage.getItem(SESSION_KEY) === 'true';
       let adminToken = sessionStorage.getItem(TOKEN_KEY) || '';
       let tempLogoData = null; // Menyimpan perubahan logo sementara sebelum tombol Simpan ditekan
+      let newAppIconDraft = { iconType: 'preset', iconPreset: 'globe', iconColor: '#1D4ED8', iconData: '' };
+      let editAppIconDrafts = {}; // Menyimpan draft perubahan ikon per app.id di panel admin
 
       function getGasUrl() {
         const stored = (localStorage.getItem(GAS_URL_KEY) || '').trim();
@@ -2196,8 +2349,7 @@
 
           const defaults = getDefaultConfig();
           config.identity = Object.assign({}, defaults.identity, json.data.identity || {});
-          config.apps.tu = Object.assign({}, defaults.apps.tu, (json.data.apps && json.data.apps.tu) || {});
-          config.apps.jurnal = Object.assign({}, defaults.apps.jurnal, (json.data.apps && json.data.apps.jurnal) || {});
+          config.appsList = normalizeAppsList(json.data.appsList, json.data.apps);
 
           saveConfig();
           renderHome();
@@ -2236,10 +2388,7 @@
           // Gabungkan secara aman dengan default agar properti baru tidak hilang
           return {
             identity: Object.assign({}, defaults.identity, parsed.identity || {}),
-            apps: {
-              tu: Object.assign({}, defaults.apps.tu, (parsed.apps && parsed.apps.tu) || {}),
-              jurnal: Object.assign({}, defaults.apps.jurnal, (parsed.apps && parsed.apps.jurnal) || {})
-            },
+            appsList: normalizeAppsList(parsed.appsList, parsed.apps),
             admin: adminObj
           };
         } catch (err) {
@@ -2331,6 +2480,40 @@
         } else {
           containerEl.innerHTML = DEFAULT_LOGO_SVG;
         }
+      }
+
+      /**
+       * Merender ikon sub-aplikasi (SVG Preset dengan warna atau Gambar Base64 Kustom) secara aman
+       */
+      function renderAppIconInto(containerEl, iconObj) {
+        if (!containerEl) return;
+        containerEl.textContent = '';
+        containerEl.classList.remove('is-custom-img');
+
+        const safeData = (iconObj && typeof iconObj.iconData === 'string') ? iconObj.iconData : '';
+        const isSafeCustom = iconObj && iconObj.iconType === 'custom' &&
+          (/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(safeData) || isValidHttpUrl(safeData));
+
+        if (isSafeCustom) {
+          containerEl.classList.add('is-custom-img');
+          containerEl.style.background = '#FFFFFF';
+          const img = document.createElement('img');
+          img.src = safeData;
+          img.alt = 'Ikon Aplikasi';
+          img.onerror = function () {
+            containerEl.classList.remove('is-custom-img');
+            renderAppIconInto(containerEl, { iconType: 'preset', iconPreset: 'globe', iconColor: '#0F2557' });
+          };
+          containerEl.appendChild(img);
+          return;
+        }
+
+        const presetKey = (iconObj && APP_ICON_PRESETS[iconObj.iconPreset]) ? iconObj.iconPreset : 'globe';
+        const baseColor = (iconObj && isValidHexColor(iconObj.iconColor)) ? iconObj.iconColor : '#0F2557';
+        const lightColor = lightenHex(baseColor, 0.14);
+
+        containerEl.style.background = 'linear-gradient(135deg, ' + baseColor + ' 0%, ' + lightColor + ' 100%)';
+        containerEl.innerHTML = APP_ICON_PRESETS[presetKey].svg;
       }
 
       /**
@@ -2537,27 +2720,25 @@
         document.getElementById('greeting-school-badge').textContent = id.schoolName;
 
         const grid = document.getElementById('apps-grid');
-        if (grid) {
-          grid.classList.toggle('layout-list', id.menuLayout === 'list');
+        const countBadge = document.getElementById('section-apps-count');
+        const appsList = Array.isArray(config.appsList) ? config.appsList : getDefaultAppsList();
+
+        if (countBadge) {
+          countBadge.textContent = appsList.length + ' Aplikasi';
         }
 
-        ['tu', 'jurnal'].forEach((key) => {
-          const app = config.apps[key];
-          const card = document.getElementById('card-app-' + key);
-          const dot = document.getElementById('dot-app-' + key);
-          const titleEl = document.getElementById('title-app-' + key);
-          const descEl = document.getElementById('desc-app-' + key);
-          const btnEl = document.getElementById('btn-launch-' + key);
+        if (grid) {
+          grid.classList.toggle('layout-list', id.menuLayout === 'list');
+          grid.textContent = '';
 
-          if (titleEl) titleEl.textContent = app.name;
-          if (descEl) descEl.textContent = app.desc;
-
-          if (card) {
-            card.classList.toggle('is-inactive', !app.active);
+          appsList.forEach((app) => {
+            const card = document.createElement('article');
+            card.className = 'app-card' + (app.active ? '' : ' is-inactive');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('role', 'button');
             card.setAttribute('aria-label', 'Buka ' + app.name);
-          }
 
-          if (dot) {
+            const dot = document.createElement('span');
             dot.className = 'app-status-dot';
             if (!app.active) {
               dot.classList.add('disabled');
@@ -2569,15 +2750,64 @@
               dot.classList.add('unconfigured');
               dot.title = 'Belum dikonfigurasi oleh administrator';
             }
-          }
 
-          if (btnEl) {
-            const labelSpan = btnEl.querySelector('span');
-            if (labelSpan) {
-              labelSpan.textContent = app.active ? 'Buka Aplikasi' : 'Nonaktif';
-            }
-          }
-        });
+            const iconBox = document.createElement('div');
+            iconBox.className = 'app-icon-squircle';
+            iconBox.setAttribute('aria-hidden', 'true');
+            renderAppIconInto(iconBox, app);
+
+            const body = document.createElement('div');
+            body.className = 'app-card-body';
+
+            const titleEl = document.createElement('h4');
+            titleEl.className = 'app-card-title';
+            titleEl.textContent = app.name;
+
+            const descEl = document.createElement('p');
+            descEl.className = 'app-card-desc';
+            descEl.textContent = app.desc;
+
+            const btnEl = document.createElement('button');
+            btnEl.type = 'button';
+            btnEl.className = 'app-launch-btn';
+
+            const spanLabel = document.createElement('span');
+            spanLabel.textContent = app.active ? 'Buka Aplikasi' : 'Nonaktif';
+            btnEl.appendChild(spanLabel);
+
+            btnEl.insertAdjacentHTML('beforeend',
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>' +
+              '<polyline points="15 3 21 3 21 9"></polyline>' +
+              '<line x1="10" y1="14" x2="21" y2="3"></line>' +
+              '</svg>'
+            );
+
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('button')) return;
+              launchExternalApp(app.id);
+            });
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                launchExternalApp(app.id);
+              }
+            });
+            btnEl.addEventListener('click', (e) => {
+              e.stopPropagation();
+              launchExternalApp(app.id);
+            });
+
+            body.appendChild(titleEl);
+            body.appendChild(descEl);
+            body.appendChild(btnEl);
+
+            card.appendChild(dot);
+            card.appendChild(iconBox);
+            card.appendChild(body);
+            grid.appendChild(card);
+          });
+        }
 
         document.getElementById('footer-school-name').textContent = id.schoolName;
         document.getElementById('footer-custom-info').textContent = id.footerInfo;
@@ -2588,10 +2818,10 @@
       }
 
       /**
-       * Membuka Sub-Aplikasi Eksternal
+       * Membuka Sub-Aplikasi Eksternal berdasarkan ID
        */
-      function launchExternalApp(key) {
-        const app = config.apps[key];
+      function launchExternalApp(appId) {
+        const app = (config.appsList || []).find((item) => item.id === appId);
         if (!app) return;
 
         if (!app.active) {
@@ -2604,15 +2834,11 @@
           return;
         }
 
-        showLoading('Membuka ' + app.name, 'Mengarahkan ke layanan sekolah...');
-
+        showLoading('Membuka ' + app.name + '...', 'Mengalihkan ke layanan digital sekolah');
         setTimeout(() => {
           hideLoading();
-          const win = window.open(app.url, '_blank', 'noopener,noreferrer');
-          if (!win) {
-            window.location.href = app.url;
-          }
-        }, 550);
+          window.open(app.url, '_blank', 'noopener,noreferrer');
+        }, 450);
       }
 
       /* -------------------------------------------------------------------
@@ -2621,29 +2847,27 @@
       function showHomeView() {
         document.getElementById('view-admin').classList.add('hidden');
         document.getElementById('view-home').classList.remove('hidden');
-        renderHome();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderHome();
       }
 
       function showAdminView() {
         document.getElementById('view-home').classList.add('hidden');
         document.getElementById('view-admin').classList.remove('hidden');
-        updateAdminAuthView();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateAdminAuthView();
       }
 
       function updateAdminAuthView() {
         const loginSection = document.getElementById('admin-login-section');
         const panelSection = document.getElementById('admin-panel-section');
         const btnLogout = document.getElementById('btn-logout');
-        const noticeText = document.getElementById('login-security-notice-text');
+        const noticeEl = document.getElementById('login-security-notice-text');
 
-        if (noticeText) {
-          if (isCloudEnabled()) {
-            noticeText.innerHTML = '<strong>Terhubung ke Google Sheets:</strong> Autentikasi menggunakan Salted Iterated SHA-256 &amp; Session Token di server Google Apps Script.';
-          } else {
-            noticeText.innerHTML = '<strong>Mode Lokal (LocalStorage):</strong> Autentikasi LocalStorage hanya cocok untuk penggunaan terbatas pada perangkat ini.';
-          }
+        if (noticeEl) {
+          noticeEl.innerHTML = isCloudEnabled()
+            ? '<strong>Mode Cloud Aktif:</strong> Login diverifikasi oleh server Google Apps Script menggunakan Salted SHA-256 &amp; Session Token.'
+            : '<strong>Catatan Keamanan:</strong> Password dilindungi dengan Salted SHA-256. Hubungkan ke Google Apps Script untuk autentikasi &amp; sinkronisasi terpusat.';
         }
 
         if (isAdminLoggedIn) {
@@ -2655,27 +2879,418 @@
           loginSection.classList.remove('hidden');
           panelSection.classList.add('hidden');
           btnLogout.classList.add('hidden');
-          const pwInput = document.getElementById('login-password');
-          if (pwInput) pwInput.value = '';
+          const loginForm = document.getElementById('form-admin-login');
+          if (loginForm) loginForm.reset();
         }
       }
 
-      function updateAppStatusBadge(key) {
-        const badge = document.getElementById('badge-status-' + key);
-        const app = config.apps[key];
-        if (!badge || !app) return;
-
-        badge.className = 'status-badge';
+      function updateAppStatusBadge(badgeEl, app) {
+        if (!badgeEl || !app) return;
+        badgeEl.className = 'status-badge';
         if (!app.active) {
-          badge.classList.add('off');
-          badge.textContent = 'Nonaktif';
+          badgeEl.classList.add('off');
+          badgeEl.textContent = 'Nonaktif';
         } else if (isValidHttpUrl(app.url)) {
-          badge.classList.add('ok');
-          badge.textContent = 'Terkonfigurasi';
+          badgeEl.classList.add('ok');
+          badgeEl.textContent = 'Terkonfigurasi';
         } else {
-          badge.classList.add('warn');
-          badge.textContent = 'Belum Diatur';
+          badgeEl.classList.add('warn');
+          badgeEl.textContent = 'Belum Diatur';
         }
+      }
+
+      /**
+       * Membangun grid tombol pilihan ikon SVG preset
+       */
+      function buildIconPresetGrid(gridEl, selectedPreset, isCustom, onSelect) {
+        if (!gridEl) return;
+        gridEl.textContent = '';
+
+        Object.keys(APP_ICON_PRESETS).forEach((key) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'icon-preset-btn' + (!isCustom && selectedPreset === key ? ' selected' : '');
+          btn.title = APP_ICON_PRESETS[key].label;
+          btn.setAttribute('aria-label', 'Pilih ikon ' + APP_ICON_PRESETS[key].label);
+          btn.innerHTML = APP_ICON_PRESETS[key].svg.replace(/width="32" height="32"/g, 'width="20" height="20"');
+          btn.addEventListener('click', () => onSelect(key));
+          gridEl.appendChild(btn);
+        });
+      }
+
+      function renderNewAppIconEditor() {
+        const previewEl = document.getElementById('new-app-icon-preview');
+        const gridEl = document.getElementById('new-app-preset-grid');
+        const colorEl = document.getElementById('new-app-icon-color');
+        const hintEl = document.getElementById('new-app-icon-hint');
+
+        if (colorEl) colorEl.value = newAppIconDraft.iconColor || '#1D4ED8';
+        renderAppIconInto(previewEl, newAppIconDraft);
+
+        if (hintEl) {
+          hintEl.textContent = newAppIconDraft.iconType === 'custom'
+            ? 'Ikon gambar kustom (Base64) aktif.'
+            : 'Pilih ikon di bawah atau unggah gambar kustom.';
+        }
+
+        buildIconPresetGrid(gridEl, newAppIconDraft.iconPreset, newAppIconDraft.iconType === 'custom', (presetKey) => {
+          newAppIconDraft.iconType = 'preset';
+          newAppIconDraft.iconPreset = presetKey;
+          newAppIconDraft.iconData = '';
+          renderNewAppIconEditor();
+        });
+      }
+
+      /**
+       * Menyimpan seluruh daftar aplikasi ke Google Sheets (jika Cloud aktif) & LocalStorage
+       */
+      async function persistAppsList(nextList, successMsg) {
+        if (isCloudEnabled()) {
+          showLoading('Menyimpan Aplikasi...', 'Menyinkronkan daftar aplikasi ke Google Sheets');
+          try {
+            const res = await gasPost({
+              action: 'saveAppsList',
+              token: adminToken,
+              appsList: nextList
+            });
+            hideLoading();
+            if (!res.ok) {
+              showToast(res.error || 'Gagal menyimpan daftar aplikasi ke Google Sheets.', 'error');
+              return false;
+            }
+          } catch (err) {
+            hideLoading();
+            showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+            return false;
+          }
+        }
+
+        config.appsList = nextList;
+        if (saveConfig()) {
+          renderHome();
+          renderAdminAppsList();
+          if (successMsg) showToast(successMsg, 'success');
+          return true;
+        }
+        return false;
+      }
+
+      /**
+       * Merender seluruh kartu pengaturan link sub-aplikasi secara dinamis di Tab Admin
+       */
+      function renderAdminAppsList() {
+        const container = document.getElementById('admin-apps-list');
+        const summaryEl = document.getElementById('admin-apps-summary');
+        if (!container) return;
+
+        const appsList = Array.isArray(config.appsList) ? config.appsList : getDefaultAppsList();
+        if (summaryEl) {
+          summaryEl.textContent = 'Total ' + appsList.length + ' aplikasi terdaftar';
+        }
+
+        container.textContent = '';
+        editAppIconDrafts = {};
+
+        appsList.forEach((app, index) => {
+          const isBuiltIn = app.id === 'tu' || app.id === 'jurnal';
+          editAppIconDrafts[app.id] = {
+            iconType: app.iconType || 'preset',
+            iconPreset: app.iconPreset || 'globe',
+            iconColor: app.iconColor || '#0F2557',
+            iconData: app.iconData || ''
+          };
+
+          const card = document.createElement('div');
+          card.className = 'settings-card';
+
+          // Header Kartu
+          const header = document.createElement('div');
+          header.className = 'settings-card-header';
+
+          const title = document.createElement('h3');
+          title.className = 'settings-card-title';
+          title.textContent = (index + 1) + '. ' + app.name;
+
+          const badge = document.createElement('span');
+          updateAppStatusBadge(badge, app);
+
+          header.appendChild(title);
+          header.appendChild(badge);
+          card.appendChild(header);
+
+          // Input Nama
+          const fgName = document.createElement('div');
+          fgName.className = 'form-group';
+          const lblName = document.createElement('label');
+          lblName.className = 'form-label';
+          lblName.textContent = 'Nama Aplikasi';
+          const inpName = document.createElement('input');
+          inpName.type = 'text';
+          inpName.className = 'form-input';
+          inpName.maxLength = 60;
+          inpName.value = app.name || '';
+          fgName.appendChild(lblName);
+          fgName.appendChild(inpName);
+          card.appendChild(fgName);
+
+          // Input Deskripsi
+          const fgDesc = document.createElement('div');
+          fgDesc.className = 'form-group';
+          const lblDesc = document.createElement('label');
+          lblDesc.className = 'form-label';
+          lblDesc.textContent = 'Deskripsi Singkat';
+          const inpDesc = document.createElement('input');
+          inpDesc.type = 'text';
+          inpDesc.className = 'form-input';
+          inpDesc.maxLength = 100;
+          inpDesc.value = app.desc || '';
+          fgDesc.appendChild(lblDesc);
+          fgDesc.appendChild(inpDesc);
+          card.appendChild(fgDesc);
+
+          // Input URL
+          const fgUrl = document.createElement('div');
+          fgUrl.className = 'form-group';
+          const lblUrl = document.createElement('label');
+          lblUrl.className = 'form-label';
+          lblUrl.textContent = 'URL Aplikasi Eksternal';
+          const inpUrl = document.createElement('input');
+          inpUrl.type = 'url';
+          inpUrl.className = 'form-input';
+          inpUrl.placeholder = 'https://contoh-aplikasi.sch.id';
+          inpUrl.value = app.url || '';
+          const hintUrl = document.createElement('span');
+          hintUrl.className = 'form-hint';
+          hintUrl.textContent = 'Hanya mengizinkan tautan dengan protokol http:// atau https://';
+          fgUrl.appendChild(lblUrl);
+          fgUrl.appendChild(inpUrl);
+          fgUrl.appendChild(hintUrl);
+          card.appendChild(fgUrl);
+
+          // Editor Ikon Aplikasi (Preset SVG + Warna + Unggah Gambar Base64)
+          const iconBox = document.createElement('div');
+          iconBox.className = 'icon-editor-box';
+
+          const iconLabel = document.createElement('label');
+          iconLabel.className = 'form-label';
+          iconLabel.style.marginBottom = '0.55rem';
+          iconLabel.textContent = 'Ikon Aplikasi (Preset / Unggah Gambar)';
+          iconBox.appendChild(iconLabel);
+
+          const iconTop = document.createElement('div');
+          iconTop.className = 'icon-editor-top';
+
+          const iconPreview = document.createElement('div');
+          iconPreview.className = 'icon-preview-squircle';
+
+          const iconControls = document.createElement('div');
+          iconControls.style.cssText = 'flex:1; min-width:0;';
+
+          const fileInp = document.createElement('input');
+          fileInp.type = 'file';
+          fileInp.accept = 'image/png,image/jpeg,image/webp,image/svg+xml';
+          fileInp.className = 'hidden';
+
+          const ctrlRow = document.createElement('div');
+          ctrlRow.className = 'btn-row';
+          ctrlRow.style.marginTop = '0';
+
+          const btnUploadIcon = document.createElement('button');
+          btnUploadIcon.type = 'button';
+          btnUploadIcon.className = 'btn btn-secondary';
+          btnUploadIcon.style.cssText = 'min-height:36px; padding:0.4rem 0.75rem; font-size:0.76rem;';
+          btnUploadIcon.textContent = 'Unggah Ikon';
+
+          const colorInp = document.createElement('input');
+          colorInp.type = 'color';
+          colorInp.className = 'color-picker-input';
+          colorInp.value = editAppIconDrafts[app.id].iconColor;
+          colorInp.title = 'Warna latar ikon preset';
+
+          const iconHint = document.createElement('span');
+          iconHint.className = 'form-hint';
+
+          const presetGrid = document.createElement('div');
+          presetGrid.className = 'icon-preset-grid';
+
+          function refreshCardIconUI() {
+            const draft = editAppIconDrafts[app.id];
+            renderAppIconInto(iconPreview, draft);
+            colorInp.value = draft.iconColor;
+            iconHint.textContent = draft.iconType === 'custom'
+              ? 'Ikon gambar kustom (Base64) aktif.'
+              : 'Pilih ikon di bawah atau unggah gambar kustom.';
+            buildIconPresetGrid(presetGrid, draft.iconPreset, draft.iconType === 'custom', (presetKey) => {
+              draft.iconType = 'preset';
+              draft.iconPreset = presetKey;
+              draft.iconData = '';
+              refreshCardIconUI();
+            });
+          }
+
+          btnUploadIcon.addEventListener('click', () => fileInp.click());
+          fileInp.addEventListener('change', async (ev) => {
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            if (!/^image\/(png|jpeg|jpg|webp|svg\+xml)$/i.test(file.type)) {
+              showToast('Format ikon harus PNG, JPG, WEBP, atau SVG.', 'error');
+              fileInp.value = '';
+              return;
+            }
+            if (file.size > 3 * 1024 * 1024) {
+              showToast('Ukuran gambar ikon maksimal 3 MB.', 'error');
+              fileInp.value = '';
+              return;
+            }
+            showLoading('Memproses Ikon...', 'Mengompresi ikon aplikasi ke Base64');
+            try {
+              const b64 = await compressImageToBase64(file, 16000);
+              editAppIconDrafts[app.id].iconType = 'custom';
+              editAppIconDrafts[app.id].iconData = b64;
+              refreshCardIconUI();
+              hideLoading();
+              showToast('Ikon kustom siap. Klik "Simpan" untuk menerapkan.', 'success');
+            } catch (err) {
+              hideLoading();
+              showToast(err.message || 'Gagal memproses gambar ikon.', 'error');
+            } finally {
+              fileInp.value = '';
+            }
+          });
+
+          colorInp.addEventListener('input', () => {
+            editAppIconDrafts[app.id].iconColor = colorInp.value;
+            editAppIconDrafts[app.id].iconType = 'preset';
+            editAppIconDrafts[app.id].iconData = '';
+            refreshCardIconUI();
+          });
+
+          ctrlRow.appendChild(btnUploadIcon);
+          ctrlRow.appendChild(colorInp);
+          iconControls.appendChild(fileInp);
+          iconControls.appendChild(ctrlRow);
+          iconControls.appendChild(iconHint);
+
+          iconTop.appendChild(iconPreview);
+          iconTop.appendChild(iconControls);
+          iconBox.appendChild(iconTop);
+          iconBox.appendChild(presetGrid);
+          card.appendChild(iconBox);
+          refreshCardIconUI();
+
+          // Switch Aktif/Nonaktif
+          const switchRow = document.createElement('div');
+          switchRow.className = 'switch-row';
+          const switchLbl = document.createElement('span');
+          switchLbl.className = 'switch-label';
+          switchLbl.textContent = 'Status Aplikasi Aktif';
+          const switchWrap = document.createElement('label');
+          switchWrap.className = 'switch';
+          const chkActive = document.createElement('input');
+          chkActive.type = 'checkbox';
+          chkActive.checked = Boolean(app.active);
+          const slider = document.createElement('span');
+          slider.className = 'slider';
+          switchWrap.appendChild(chkActive);
+          switchWrap.appendChild(slider);
+          switchRow.appendChild(switchLbl);
+          switchRow.appendChild(switchWrap);
+          card.appendChild(switchRow);
+
+          // Baris Tombol Aksi
+          const btnRow = document.createElement('div');
+          btnRow.className = 'btn-row';
+
+          const btnSave = document.createElement('button');
+          btnSave.type = 'button';
+          btnSave.className = 'btn btn-primary';
+          btnSave.textContent = 'Simpan';
+          btnSave.addEventListener('click', async () => {
+            const nameVal = inpName.value.trim();
+            const descVal = inpDesc.value.trim();
+            const urlVal = inpUrl.value.trim();
+            const activeVal = chkActive.checked;
+
+            if (!nameVal) {
+              showToast('Nama aplikasi tidak boleh kosong.', 'error');
+              return;
+            }
+            if (urlVal !== '' && !isValidHttpUrl(urlVal)) {
+              showToast('URL tidak valid. Harus diawali http:// atau https://', 'error');
+              return;
+            }
+
+            const draft = editAppIconDrafts[app.id];
+            const nextList = config.appsList.map((item) => {
+              if (item.id !== app.id) return item;
+              return {
+                id: item.id,
+                name: nameVal,
+                desc: descVal || 'Layanan Digital Sekolah',
+                url: urlVal,
+                active: activeVal,
+                iconType: draft.iconType,
+                iconPreset: draft.iconPreset,
+                iconColor: draft.iconColor,
+                iconData: draft.iconType === 'custom' ? draft.iconData : ''
+              };
+            });
+
+            await persistAppsList(nextList, 'Pengaturan "' + nameVal + '" berhasil disimpan.');
+          });
+
+          const btnTest = document.createElement('button');
+          btnTest.type = 'button';
+          btnTest.className = 'btn btn-secondary';
+          btnTest.textContent = 'Tes Link';
+          btnTest.addEventListener('click', () => {
+            const urlVal = inpUrl.value.trim();
+            if (!isValidHttpUrl(urlVal)) {
+              showToast('Masukkan URL valid (http:// atau https://) terlebih dahulu.', 'warning');
+              return;
+            }
+            window.open(urlVal, '_blank', 'noopener,noreferrer');
+          });
+
+          btnRow.appendChild(btnSave);
+          btnRow.appendChild(btnTest);
+
+          if (isBuiltIn) {
+            const btnReset = document.createElement('button');
+            btnReset.type = 'button';
+            btnReset.className = 'btn btn-outline';
+            btnReset.textContent = 'Reset';
+            btnReset.addEventListener('click', async () => {
+              const ok = await askConfirm(
+                'Reset Menu Aplikasi?',
+                'URL, ikon, dan pengaturan "' + app.name + '" akan dikembalikan ke nilai bawaan.'
+              );
+              if (!ok) return;
+              const defItem = getDefaultAppsList().find((d) => d.id === app.id);
+              const nextList = config.appsList.map((item) => (item.id === app.id ? defItem : item));
+              await persistAppsList(nextList, 'Pengaturan menu berhasil direset.');
+            });
+            btnRow.appendChild(btnReset);
+          } else {
+            const btnDelete = document.createElement('button');
+            btnDelete.type = 'button';
+            btnDelete.className = 'btn btn-danger';
+            btnDelete.textContent = 'Hapus';
+            btnDelete.addEventListener('click', async () => {
+              const ok = await askConfirm(
+                'Hapus Aplikasi?',
+                'Aplikasi "' + app.name + '" akan dihapus dari daftar portal sekolah.'
+              );
+              if (!ok) return;
+              const nextList = config.appsList.filter((item) => item.id !== app.id);
+              await persistAppsList(nextList, 'Aplikasi "' + app.name + '" berhasil dihapus.');
+            });
+            btnRow.appendChild(btnDelete);
+          }
+
+          card.appendChild(btnRow);
+          container.appendChild(card);
+        });
       }
 
       function highlightColorSwatch(hex) {
@@ -2687,15 +3302,9 @@
       }
 
       function populateAdminForms() {
-        // Tab 1: Link Sub Aplikasi
-        ['tu', 'jurnal'].forEach((key) => {
-          const app = config.apps[key];
-          document.getElementById(key + '-name').value = app.name || '';
-          document.getElementById(key + '-desc').value = app.desc || '';
-          document.getElementById(key + '-url').value = app.url || '';
-          document.getElementById(key + '-active').checked = Boolean(app.active);
-          updateAppStatusBadge(key);
-        });
+        // Tab 1: Link Sub Aplikasi (Dinamis)
+        renderAdminAppsList();
+        renderNewAppIconEditor();
 
         // Tab 2: Identitas & Tampilan
         const id = config.identity;
@@ -2721,105 +3330,6 @@
         if (cloudBadge) {
           cloudBadge.className = 'status-badge ' + (isCloudEnabled() ? 'ok' : 'warn');
           cloudBadge.textContent = isCloudEnabled() ? 'Terhubung Cloud' : 'Mode Lokal';
-        }
-      }
-
-      async function handleSaveAppLink(key) {
-        const name = document.getElementById(key + '-name').value.trim();
-        const desc = document.getElementById(key + '-desc').value.trim();
-        const url = document.getElementById(key + '-url').value.trim();
-        const active = document.getElementById(key + '-active').checked;
-
-        if (!name) {
-          showToast('Nama aplikasi tidak boleh kosong.', 'error');
-          return;
-        }
-
-        if (url !== '' && !isValidHttpUrl(url)) {
-          showToast('URL tidak valid. Harus diawali http:// atau https://', 'error');
-          return;
-        }
-
-        const appData = {
-          name,
-          desc: desc || 'Layanan Digital Sekolah',
-          url,
-          active
-        };
-
-        if (isCloudEnabled()) {
-          showLoading('Menyimpan Tautan...', 'Mengirim perubahan ke Google Sheets');
-          try {
-            const res = await gasPost({
-              action: 'saveApp',
-              token: adminToken,
-              appKey: key,
-              appData
-            });
-            hideLoading();
-            if (!res.ok) {
-              showToast(res.error || 'Gagal menyimpan ke Google Sheets.', 'error');
-              return;
-            }
-          } catch (err) {
-            hideLoading();
-            showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
-            return;
-          }
-        }
-
-        config.apps[key] = appData;
-        if (saveConfig()) {
-          updateAppStatusBadge(key);
-          renderHome();
-          showToast('Pengaturan "' + name + '" berhasil disimpan.', 'success');
-        }
-      }
-
-      function handleTestAppLink(key) {
-        const url = document.getElementById(key + '-url').value.trim();
-        if (!isValidHttpUrl(url)) {
-          showToast('Masukkan URL valid (http:// atau https://) terlebih dahulu.', 'warning');
-          return;
-        }
-        window.open(url, '_blank', 'noopener,noreferrer');
-      }
-
-      async function handleResetAppLink(key) {
-        const ok = await askConfirm(
-          'Reset Menu Aplikasi?',
-          'URL dan pengaturan menu ini akan dikembalikan ke nilai bawaan.'
-        );
-        if (!ok) return;
-
-        const defaultApp = getDefaultConfig().apps[key];
-
-        if (isCloudEnabled()) {
-          showLoading('Mereset Menu...', 'Menyimpan perubahan ke Google Sheets');
-          try {
-            const res = await gasPost({
-              action: 'saveApp',
-              token: adminToken,
-              appKey: key,
-              appData: defaultApp
-            });
-            hideLoading();
-            if (!res.ok) {
-              showToast(res.error || 'Gagal mereset menu di Google Sheets.', 'error');
-              return;
-            }
-          } catch (err) {
-            hideLoading();
-            showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
-            return;
-          }
-        }
-
-        config.apps[key] = defaultApp;
-        if (saveConfig()) {
-          populateAdminForms();
-          renderHome();
-          showToast('Pengaturan menu berhasil direset.', 'info');
         }
       }
 
@@ -2866,32 +3376,6 @@
           showToast('Selamat datang kembali!', 'info');
         });
 
-        // Klik & Aksesibilitas Keyboard pada Kartu Aplikasi
-        ['tu', 'jurnal'].forEach((key) => {
-          const card = document.getElementById('card-app-' + key);
-          const btn = document.getElementById('btn-launch-' + key);
-
-          if (card) {
-            card.addEventListener('click', (e) => {
-              if (e.target.closest('button')) return;
-              launchExternalApp(key);
-            });
-            card.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                launchExternalApp(key);
-              }
-            });
-          }
-
-          if (btn) {
-            btn.addEventListener('click', (e) => {
-              e.stopPropagation();
-              launchExternalApp(key);
-            });
-          }
-        });
-
         // Toggle Tampilkan/Sembunyikan Password
         document.querySelectorAll('.toggle-pw-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -2935,22 +3419,20 @@
               if (res.data) {
                 const defaults = getDefaultConfig();
                 config.identity = Object.assign({}, defaults.identity, res.data.identity || {});
-                config.apps.tu = Object.assign({}, defaults.apps.tu, (res.data.apps && res.data.apps.tu) || {});
-                config.apps.jurnal = Object.assign({}, defaults.apps.jurnal, (res.data.apps && res.data.apps.jurnal) || {});
+                config.appsList = normalizeAppsList(res.data.appsList, res.data.apps);
               }
               saveConfig();
               renderHome();
               updateAdminAuthView();
-              showToast('Login admin berhasil (Cloud Google Sheets).', 'success');
-              return;
+              showToast('Login berhasil (Terhubung Google Sheets).', 'success');
             } catch (err) {
               hideLoading();
               showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
-              return;
             }
+            return;
           }
 
-          // Mode Lokal (LocalStorage Salted SHA-256)
+          // Mode Lokal (Salted SHA-256)
           const computedHash = hashLocalPassword(password, config.admin.salt);
           if (username === config.admin.username && computedHash === config.admin.passwordHash) {
             isAdminLoggedIn = true;
@@ -2964,7 +3446,7 @@
 
         // Logout Admin
         document.getElementById('btn-logout').addEventListener('click', async () => {
-          const ok = await askConfirm('Keluar dari Admin?', 'Anda akan keluar dari sesi administrator.');
+          const ok = await askConfirm('Keluar dari Admin?', 'Sesi pengaturan admin akan diakhiri.');
           if (!ok) return;
 
           if (isCloudEnabled() && adminToken) {
@@ -2980,30 +3462,113 @@
           sessionStorage.removeItem(SESSION_KEY);
           sessionStorage.removeItem(TOKEN_KEY);
           updateAdminAuthView();
-          showToast('Anda telah keluar dari mode admin.', 'info');
+          showToast('Anda telah keluar dari panel admin.', 'info');
         });
 
         // Navigasi Tab Admin
-        document.querySelectorAll('.tab-btn').forEach((tabBtn) => {
-          tabBtn.addEventListener('click', () => {
-            const targetTab = tabBtn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-tab');
             document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
             document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
-
-            tabBtn.classList.add('active');
-            const panel = document.getElementById(targetTab);
+            btn.classList.add('active');
+            const panel = document.getElementById(targetId);
             if (panel) panel.classList.remove('hidden');
           });
         });
 
-        // Tab 1: Tombol Simpan, Tes Link & Reset untuk Kedua Sub-Aplikasi
-        document.getElementById('btn-save-tu').addEventListener('click', () => handleSaveAppLink('tu'));
-        document.getElementById('btn-test-tu').addEventListener('click', () => handleTestAppLink('tu'));
-        document.getElementById('btn-reset-tu').addEventListener('click', () => handleResetAppLink('tu'));
+        // Tab 1: Tambah Aplikasi Baru & Kustomisasi Ikon Aplikasi Baru
+        const addAppCard = document.getElementById('add-app-card');
+        document.getElementById('btn-toggle-add-app').addEventListener('click', () => {
+          const willShow = addAppCard.classList.contains('hidden');
+          addAppCard.classList.toggle('hidden');
+          if (willShow) {
+            newAppIconDraft = { iconType: 'preset', iconPreset: 'globe', iconColor: '#1D4ED8', iconData: '' };
+            renderNewAppIconEditor();
+            document.getElementById('new-app-name').focus();
+          }
+        });
 
-        document.getElementById('btn-save-jurnal').addEventListener('click', () => handleSaveAppLink('jurnal'));
-        document.getElementById('btn-test-jurnal').addEventListener('click', () => handleTestAppLink('jurnal'));
-        document.getElementById('btn-reset-jurnal').addEventListener('click', () => handleResetAppLink('jurnal'));
+        document.getElementById('btn-cancel-add-app').addEventListener('click', () => {
+          addAppCard.classList.add('hidden');
+        });
+
+        const newAppIconFile = document.getElementById('new-app-icon-file');
+        document.getElementById('btn-new-app-upload-icon').addEventListener('click', () => newAppIconFile.click());
+
+        newAppIconFile.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (!/^image\/(png|jpeg|jpg|webp|svg\+xml)$/i.test(file.type)) {
+            showToast('Format ikon harus PNG, JPG, WEBP, atau SVG.', 'error');
+            newAppIconFile.value = '';
+            return;
+          }
+          if (file.size > 3 * 1024 * 1024) {
+            showToast('Ukuran gambar ikon maksimal 3 MB.', 'error');
+            newAppIconFile.value = '';
+            return;
+          }
+          showLoading('Memproses Ikon...', 'Mengompresi ikon aplikasi ke Base64');
+          try {
+            const b64 = await compressImageToBase64(file, 16000);
+            newAppIconDraft.iconType = 'custom';
+            newAppIconDraft.iconData = b64;
+            renderNewAppIconEditor();
+            hideLoading();
+            showToast('Ikon kustom berhasil dimuat.', 'success');
+          } catch (err) {
+            hideLoading();
+            showToast(err.message || 'Gagal memproses gambar ikon.', 'error');
+          } finally {
+            newAppIconFile.value = '';
+          }
+        });
+
+        document.getElementById('new-app-icon-color').addEventListener('input', (e) => {
+          newAppIconDraft.iconColor = e.target.value;
+          newAppIconDraft.iconType = 'preset';
+          newAppIconDraft.iconData = '';
+          renderNewAppIconEditor();
+        });
+
+        document.getElementById('btn-submit-new-app').addEventListener('click', async () => {
+          const name = document.getElementById('new-app-name').value.trim();
+          const desc = document.getElementById('new-app-desc').value.trim();
+          const url = document.getElementById('new-app-url').value.trim();
+          const active = document.getElementById('new-app-active').checked;
+
+          if (!name) {
+            showToast('Nama aplikasi baru wajib diisi.', 'error');
+            return;
+          }
+          if (url !== '' && !isValidHttpUrl(url)) {
+            showToast('URL tidak valid. Harus diawali http:// atau https://', 'error');
+            return;
+          }
+
+          const newApp = {
+            id: 'app_' + Date.now(),
+            name,
+            desc: desc || 'Layanan Digital Sekolah',
+            url,
+            active,
+            iconType: newAppIconDraft.iconType,
+            iconPreset: newAppIconDraft.iconPreset,
+            iconColor: newAppIconDraft.iconColor,
+            iconData: newAppIconDraft.iconType === 'custom' ? newAppIconDraft.iconData : ''
+          };
+
+          const nextList = (config.appsList || []).concat([newApp]);
+          const saved = await persistAppsList(nextList, 'Aplikasi "' + name + '" berhasil ditambahkan!');
+          if (saved) {
+            document.getElementById('new-app-name').value = '';
+            document.getElementById('new-app-desc').value = '';
+            document.getElementById('new-app-url').value = '';
+            document.getElementById('new-app-active').checked = true;
+            addAppCard.classList.add('hidden');
+          }
+        });
 
         // Tab 2: Unggah Logo Sekolah (Base64 Terkompresi) & Reset Logo
         const logoFileInput = document.getElementById('set-logo-file');
@@ -3253,7 +3818,7 @@
               version: APP_VERSION,
               exportedAt: new Date().toISOString(),
               identity: config.identity,
-              apps: config.apps
+              appsList: config.appsList
             };
             const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -3282,16 +3847,13 @@
           reader.onload = async (ev) => {
             try {
               const parsed = JSON.parse(ev.target.result);
-              if (!parsed || typeof parsed !== 'object' || (!parsed.identity && !parsed.apps)) {
+              if (!parsed || typeof parsed !== 'object' || (!parsed.identity && !parsed.apps && !parsed.appsList)) {
                 throw new Error('Struktur file backup JSON tidak valid.');
               }
 
               const defaults = getDefaultConfig();
               const importedIdentity = Object.assign({}, defaults.identity, parsed.identity || {});
-              const importedApps = {
-                tu: Object.assign({}, defaults.apps.tu, (parsed.apps && parsed.apps.tu) || {}),
-                jurnal: Object.assign({}, defaults.apps.jurnal, (parsed.apps && parsed.apps.jurnal) || {})
-              };
+              const importedAppsList = normalizeAppsList(parsed.appsList, parsed.apps);
 
               if (isCloudEnabled()) {
                 showLoading('Mengimpor ke Cloud...', 'Menyimpan data backup ke Google Sheets');
@@ -3299,7 +3861,7 @@
                   action: 'importConfig',
                   token: adminToken,
                   identity: importedIdentity,
-                  apps: importedApps
+                  appsList: importedAppsList
                 });
                 hideLoading();
                 if (!res.ok) {
@@ -3309,7 +3871,7 @@
               }
 
               config.identity = importedIdentity;
-              config.apps = importedApps;
+              config.appsList = importedAppsList;
               if (saveConfig()) {
                 populateAdminForms();
                 renderHome();
