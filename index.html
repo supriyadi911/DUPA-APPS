@@ -1,0 +1,3213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0F2557">
+  <meta name="description" content="SDN 1 Durian Payung Super App - Portal Layanan Digital Sekolah">
+  <title>SDN 1 Durian Payung Super App</title>
+
+  <!-- Kelengkapan PWA (Android & iOS) -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SDN 1 DP App">
+
+  <!-- Font Modern (Plus Jakarta Sans & Inter dengan fallback sistem agar tetap ringan & bisa offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- =====================================================================
+       BAGIAN 1: CSS3 MURNI (style.css)
+       Menggunakan CSS Variables untuk tema dinamis & desain Mobile-First
+       ===================================================================== -->
+  <style>
+    :root {
+      /* Palet Warna Utama (Dapat diubah dinamis melalui Pengaturan Admin) */
+      --primary-color: #0F2557;
+      --primary-light: #1E56A0;
+      --primary-soft: #EFF6FF;
+      --accent-color: #F97316;
+      --accent-soft: #FFF7ED;
+
+      /* Warna Netral & Permukaan */
+      --bg-body: #F1F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #94A3B8;
+      --border-color: #E2E8F0;
+
+      /* Warna Status */
+      --success-bg: #ECFDF5;
+      --success-text: #047857;
+      --danger-bg: #FEF2F2;
+      --danger-text: #B91C1C;
+      --warning-bg: #FFFBEB;
+      --warning-text: #B45309;
+
+      /* Dimensi & Bayangan */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(15, 37, 87, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 37, 87, 0.09);
+      --shadow-lg: 0 14px 36px rgba(15, 37, 87, 0.14);
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset Dasar */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Container Utama Responsif */
+    .app-shell {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-body);
+      position: relative;
+    }
+
+    /* Utilitas Tampilan */
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* ===================================================================
+       HEADER APLIKASI
+       =================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+      color: #FFFFFF;
+      padding: 1.15rem 1.25rem 2.75rem;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Dekorasi lingkaran lembut di header */
+    .app-header::before,
+    .app-header::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+    }
+    .app-header::before {
+      width: 180px;
+      height: 180px;
+      top: -60px;
+      right: -40px;
+    }
+    .app-header::after {
+      width: 120px;
+      height: 120px;
+      bottom: -40px;
+      left: -30px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .logo-box {
+      width: 50px;
+      height: 50px;
+      min-width: 50px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .logo-box svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: #FFFFFF;
+      word-wrap: break-word;
+    }
+
+    .brand-subtitle {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 2px;
+    }
+
+    /* Tombol Ikon Pengaturan Admin */
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      backdrop-filter: blur(8px);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ===================================================================
+       KONTEN UTAMA (DASHBOARD LAUNCHER)
+       =================================================================== */
+    .main-content {
+      flex: 1;
+      padding: 0 1.15rem 1.75rem;
+      margin-top: -1.85rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Kartu Sapaan Dinamis */
+    .greeting-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.45rem;
+      border: 1px solid rgba(226, 232, 240, 0.7);
+    }
+
+    .greeting-info {
+      min-width: 0;
+    }
+
+    .greeting-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-color);
+      background: var(--accent-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.4rem;
+    }
+
+    .greeting-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .greeting-date {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+
+    .greeting-clock-box {
+      text-align: right;
+      background: var(--primary-soft);
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-md);
+      min-width: 82px;
+      flex-shrink: 0;
+    }
+
+    .clock-time {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary-color);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .clock-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Judul Seksi Menu */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+      padding: 0 0.2rem;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .section-count {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #E2E8F0;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+    }
+
+    /* Grid Launcher Aplikasi (Default: 2 kolom di smartphone >= 360px) */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+
+    /* Mode Daftar 1 Kolom (jika dipilih di Pengaturan Tampilan) */
+    .apps-grid.layout-list {
+      grid-template-columns: 1fr;
+    }
+
+    /* Kartu Sub-Aplikasi */
+    .app-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(30, 86, 160, 0.35);
+    }
+
+    .app-card:active {
+      transform: scale(0.97);
+    }
+
+    .app-card.is-inactive {
+      opacity: 0.68;
+      filter: grayscale(0.4);
+    }
+
+    /* Penyesuaian kartu pada Mode Daftar 1 Kolom */
+    .apps-grid.layout-list .app-card {
+      flex-direction: row;
+      text-align: left;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.15rem 1.25rem;
+    }
+
+    .apps-grid.layout-list .app-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .apps-grid.layout-list .app-icon-squircle {
+      margin-bottom: 0;
+      width: 60px;
+      height: 60px;
+      min-width: 60px;
+    }
+
+    .apps-grid.layout-list .app-launch-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 0.65rem 1rem;
+      white-space: nowrap;
+    }
+
+    /* Status Pill di Pojok Kartu */
+    .app-status-dot {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .app-status-dot.configured {
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .app-status-dot.unconfigured {
+      background: #F59E0B;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+
+    .app-status-dot.disabled {
+      background: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+    }
+
+    /* Ikon Squircle ala Android Launcher */
+    .app-icon-squircle {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(15, 37, 87, 0.18);
+      transition: var(--transition);
+    }
+
+    .app-card:hover .app-icon-squircle {
+      transform: scale(1.05);
+    }
+
+    .icon-tu {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+    }
+
+    .icon-jurnal {
+      background: linear-gradient(135deg, #EA580C 0%, #F97316 100%);
+      box-shadow: 0 8px 18px rgba(249, 115, 22, 0.25);
+    }
+
+    .app-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+    }
+
+    .app-card-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 0.35rem;
+    }
+
+    .app-card-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .app-launch-btn {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary-color);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .app-card:hover .app-launch-btn {
+      background: var(--primary-color);
+      color: #FFFFFF;
+    }
+
+    .app-card.is-inactive .app-launch-btn {
+      background: #E2E8F0;
+      color: #64748B;
+    }
+
+    /* Info Strip Singkat */
+    .info-strip {
+      margin-top: 1.4rem;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.1rem;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .info-strip svg {
+      flex-shrink: 0;
+      color: var(--primary-light);
+    }
+
+    /* Banner Instalasi PWA (Muncul otomatis di Android/Chrome yang mendukung) */
+    .pwa-install-banner {
+      margin-top: 1rem;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .pwa-install-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .pwa-install-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .pwa-install-sub {
+      font-size: 0.73rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 2px;
+    }
+
+    .pwa-install-btn {
+      background: var(--accent-color);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.95rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      transition: var(--transition);
+    }
+
+    .pwa-install-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* ===================================================================
+       FOOTER APLIKASI
+       =================================================================== */
+    .app-footer {
+      text-align: center;
+      padding: 1.35rem 1.25rem 1.75rem;
+      margin-top: auto;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    .footer-school {
+      font-weight: 800;
+      color: var(--primary-color);
+      font-size: 0.86rem;
+    }
+
+    .footer-sub {
+      margin-top: 0.15rem;
+      color: var(--text-muted);
+    }
+
+    .footer-meta {
+      margin-top: 0.45rem;
+      font-size: 0.72rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ===================================================================
+       HALAMAN ADMIN (LOGIN & PANEL PENGATURAN)
+       =================================================================== */
+    .admin-topbar {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+      color: #FFFFFF;
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .admin-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .admin-topbar-title {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .admin-container {
+      padding: 1.25rem 1.15rem 2.5rem;
+      flex: 1;
+    }
+
+    /* Kartu Login Admin */
+    .login-card {
+      max-width: 420px;
+      margin: 1.5rem auto;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .login-icon-wrap {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--primary-soft);
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .login-title {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .login-sub {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+      margin-bottom: 1.35rem;
+    }
+
+    /* Peringatan Keamanan LocalStorage */
+    .security-notice {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      margin-bottom: 1.2rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .security-notice svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Navigasi Tab Admin */
+    .admin-tabs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.15rem;
+      scrollbar-width: none;
+    }
+    .admin-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary-color);
+      color: #FFFFFF;
+      border-color: var(--primary-color);
+      box-shadow: 0 4px 12px rgba(15, 37, 87, 0.2);
+    }
+
+    /* Kartu Form Pengaturan */
+    .settings-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.25rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.15rem;
+    }
+
+    .settings-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .settings-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Badge Status Konfigurasi */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--radius-full);
+    }
+
+    .status-badge.ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-badge.warn {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+
+    .status-badge.off {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    /* Elemen Form */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--primary-light);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(30, 86, 160, 0.12);
+    }
+
+    /* Input Password dengan Toggle Mata */
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .form-input {
+      padding-right: 2.8rem;
+    }
+
+    .toggle-pw-btn {
+      position: absolute;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+    }
+
+    .toggle-pw-btn:hover {
+      background: #E2E8F0;
+      color: var(--text-main);
+    }
+
+    /* Toggle Switch Aktif/Nonaktif */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.9rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      margin-bottom: 1rem;
+    }
+
+    .switch-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CBD5E1;
+      transition: 0.25s;
+      border-radius: 34px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    .switch input:checked + .slider {
+      background-color: #10B981;
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    /* Tombol Aksi */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .btn {
+      padding: 0.72rem 1.05rem;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 37, 87, 0.2);
+    }
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary-color);
+    }
+    .btn-secondary:hover {
+      background: #DBEAFE;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1.5px solid var(--border-color);
+    }
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    .btn-danger:hover {
+      background: #FEE2E2;
+    }
+
+    .btn-danger-solid {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+    .btn-danger-solid:hover {
+      background: #B91C1C;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Pemilih Warna Tema */
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+    }
+
+    .swatch-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 1.5px var(--border-color);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .swatch-btn.selected {
+      box-shadow: 0 0 0 2.5px var(--text-main);
+      transform: scale(1.1);
+    }
+
+    .color-picker-input {
+      width: 42px;
+      height: 36px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      padding: 2px;
+      cursor: pointer;
+      background: #FFFFFF;
+    }
+
+    /* Preview Logo di Pengaturan */
+    .logo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+      padding: 0.85rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      border: 1px dashed #CBD5E1;
+    }
+
+    .logo-preview-box {
+      width: 60px;
+      height: 60px;
+      min-width: 60px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .logo-preview-box img,
+    .logo-preview-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* ===================================================================
+       NOTIFIKASI TOAST, LOADING OVERLAY & MODAL KONFIRMASI
+       =================================================================== */
+    .toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      width: calc(100% - 2rem);
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      pointer-events: auto;
+      animation: toastSlideIn 0.28s ease forwards;
+    }
+
+    .toast.success { background: #047857; }
+    .toast.error   { background: #B91C1C; }
+    .toast.warning { background: #B45309; }
+    .toast.info    { background: var(--primary-color); }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(-14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Overlay Loading Saat Membuka Sub-Aplikasi */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(5px);
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .loading-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      text-align: center;
+      max-width: 320px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid var(--primary-soft);
+      border-top-color: var(--primary-color);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .loading-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Modal Konfirmasi Kustom (Pengganti confirm() bawaan browser) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 980;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--shadow-lg);
+      animation: modalPop 0.2s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-message {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    /* ===================================================================
+       RESPONSIVE BREAKPOINTS (HP Kecil, Tablet, Desktop)
+       =================================================================== */
+    @media (max-width: 359px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+      .greeting-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .greeting-clock-box {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .app-header {
+        padding: 1.5rem 2rem 3.2rem;
+      }
+      .brand-title {
+        font-size: 1.3rem;
+      }
+      .brand-subtitle {
+        font-size: 0.88rem;
+      }
+      .logo-box {
+        width: 58px;
+        height: 58px;
+      }
+      .main-content {
+        padding: 0 2rem 2.25rem;
+      }
+      .greeting-card {
+        padding: 1.4rem 1.65rem;
+      }
+      .greeting-title {
+        font-size: 1.45rem;
+      }
+      .apps-grid {
+        gap: 1.25rem;
+      }
+      .app-card {
+        padding: 1.65rem 1.35rem;
+      }
+      .app-icon-squircle {
+        width: 76px;
+        height: 76px;
+        border-radius: 22px;
+      }
+      .app-card-title {
+        font-size: 1.08rem;
+      }
+      .app-card-desc {
+        font-size: 0.85rem;
+      }
+      .admin-container {
+        padding: 1.5rem 2rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Wadah Notifikasi Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Overlay Loading saat membuka aplikasi eksternal -->
+  <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-busy="true">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div id="loading-title" class="loading-title">Membuka Aplikasi...</div>
+      <div id="loading-sub" class="loading-sub">Mohon tunggu sebentar</div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Kustom -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-box">
+      <h3 id="confirm-title" class="modal-title">Konfirmasi</h3>
+      <p id="confirm-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel-btn" class="btn btn-outline">Batal</button>
+        <button type="button" id="confirm-ok-btn" class="btn btn-danger-solid">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BAGIAN 2: STRUKTUR HTML5 (index.html)
+       ===================================================================== -->
+  <div class="app-shell">
+
+    <!-- ======================= HALAMAN UTAMA (HOME) ======================= -->
+    <div id="view-home">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand-group">
+            <div id="header-logo" class="logo-box" aria-label="Logo Sekolah">
+              <!-- Logo SVG default atau gambar kustom akan dirender melalui JS -->
+            </div>
+            <div class="brand-text">
+              <h1 id="header-app-name" class="brand-title">SDN 1 Durian Payung Super App</h1>
+              <p id="header-app-desc" class="brand-subtitle">Portal Layanan Digital Sekolah</p>
+            </div>
+          </div>
+
+          <button type="button" id="btn-open-admin" class="icon-btn" title="Pengaturan Admin" aria-label="Buka Pengaturan Admin">
+            <!-- Ikon Pengaturan (Gear SVG) -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Konten Dashboard -->
+      <main class="main-content">
+        <!-- Kartu Sapaan Dinamis -->
+        <section class="greeting-card" aria-label="Sapaan dan Tanggal">
+          <div class="greeting-info">
+            <div class="greeting-badge" id="greeting-school-badge">SDN 1 Durian Payung</div>
+            <h2 id="greeting-text" class="greeting-title">Selamat Pagi</h2>
+            <p id="greeting-date" class="greeting-date">Memuat tanggal...</p>
+          </div>
+          <div class="greeting-clock-box">
+            <div id="live-clock" class="clock-time">00:00</div>
+            <div class="clock-label">Waktu Lokal</div>
+          </div>
+        </section>
+
+        <!-- Menu Aplikasi (Launcher) -->
+        <section aria-label="Daftar Layanan Aplikasi">
+          <div class="section-header">
+            <h3 class="section-title">Layanan Digital Sekolah</h3>
+            <span class="section-count">2 Aplikasi</span>
+          </div>
+
+          <div id="apps-grid" class="apps-grid">
+            <!-- Kartu Menu 1: Manajemen TU & QR Hadir -->
+            <article id="card-app-tu" class="app-card" tabindex="0" role="button" aria-label="Buka Manajemen TU & QR Hadir">
+              <span id="dot-app-tu" class="app-status-dot unconfigured" title="Status konfigurasi"></span>
+              <div class="app-icon-squircle icon-tu" aria-hidden="true">
+                <!-- Ikon SVG Clipboard & QR -->
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <path d="M14 14h3v3h-3z"></path>
+                  <path d="M18 18h3v3h-3z"></path>
+                  <path d="M14 21h2"></path>
+                  <path d="M21 14v2"></path>
+                </svg>
+              </div>
+              <div class="app-card-body">
+                <h4 id="title-app-tu" class="app-card-title">Manajemen TU &amp; QR Hadir</h4>
+                <p id="desc-app-tu" class="app-card-desc">Sistem Administrasi dan Kehadiran Sekolah</p>
+                <button type="button" id="btn-launch-tu" class="app-launch-btn">
+                  <span>Buka Aplikasi</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </button>
+              </div>
+            </article>
+
+            <!-- Kartu Menu 2: Jurnal 7 KAIH -->
+            <article id="card-app-jurnal" class="app-card" tabindex="0" role="button" aria-label="Buka Jurnal 7 KAIH">
+              <span id="dot-app-jurnal" class="app-status-dot unconfigured" title="Status konfigurasi"></span>
+              <div class="app-icon-squircle icon-jurnal" aria-hidden="true">
+                <!-- Ikon SVG Book Open -->
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </div>
+              <div class="app-card-body">
+                <h4 id="title-app-jurnal" class="app-card-title">Jurnal 7 KAIH</h4>
+                <p id="desc-app-jurnal" class="app-card-desc">Jurnal Pembiasaan dan Aktivitas Harian</p>
+                <button type="button" id="btn-launch-jurnal" class="app-launch-btn">
+                  <span>Buka Aplikasi</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Informasi Singkat -->
+          <div class="info-strip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Sentuh salah satu kartu aplikasi di atas untuk mengakses layanan digital sekolah secara langsung.</span>
+          </div>
+
+          <!-- Banner Pasang Aplikasi (PWA Android) -->
+          <div id="pwa-install-banner" class="pwa-install-banner hidden" role="region" aria-label="Pasang Aplikasi">
+            <div class="pwa-install-info">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+              <div>
+                <div class="pwa-install-title">Pasang di Layar Utama HP</div>
+                <div class="pwa-install-sub">Akses lebih cepat seperti aplikasi Android asli</div>
+              </div>
+            </div>
+            <button type="button" id="btn-pwa-install" class="pwa-install-btn">Pasang</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div id="footer-school-name" class="footer-school">SDN 1 Durian Payung</div>
+        <div id="footer-custom-info" class="footer-sub">Portal Layanan Digital Sekolah</div>
+        <div class="footer-meta">
+          <span id="footer-copyright">&copy; 2026 SDN 1 Durian Payung</span>
+          <span>&bull;</span>
+          <span id="footer-version">Versi 1.0.0</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ======================= HALAMAN PENGATURAN ADMIN ======================= -->
+    <div id="view-admin" class="hidden">
+      <!-- Topbar Admin -->
+      <div class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" id="btn-back-home" class="icon-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+          <span class="admin-topbar-title">Pengaturan Admin</span>
+        </div>
+
+        <button type="button" id="btn-logout" class="btn btn-danger hidden" style="padding: 0.45rem 0.85rem; min-height: 38px; font-size: 0.78rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+
+      <div class="admin-container">
+        <!-- SUB-VIEW 1: FORM LOGIN ADMIN -->
+        <div id="admin-login-section" class="login-card">
+          <div class="login-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h2 class="login-title">Masuk Administrator</h2>
+          <p class="login-sub">Kelola tautan aplikasi, identitas sekolah, dan tampilan portal.</p>
+
+          <div class="security-notice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <span id="login-security-notice-text"><strong>Catatan Keamanan:</strong> Password dilindungi dengan Salted SHA-256. Hubungkan ke Google Apps Script untuk autentikasi &amp; sinkronisasi terpusat.</span>
+          </div>
+
+          <form id="form-admin-login" autocomplete="off">
+            <div class="form-group">
+              <label for="login-username" class="form-label">Username</label>
+              <input type="text" id="login-username" class="form-input" placeholder="Masukkan username admin" required>
+            </div>
+            <div class="form-group">
+              <label for="login-password" class="form-label">Password</label>
+              <div class="password-wrap">
+                <input type="password" id="login-password" class="form-input" placeholder="Masukkan password" required>
+                <button type="button" class="toggle-pw-btn" data-target="login-password" aria-label="Tampilkan/Sembunyikan Password">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Masuk ke Pengaturan</button>
+          </form>
+        </div>
+
+        <!-- SUB-VIEW 2: DASHBOARD PENGATURAN ADMIN -->
+        <div id="admin-panel-section" class="hidden">
+          <!-- Tab Navigasi -->
+          <div class="admin-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="tab-links" role="tab">Link Aplikasi</button>
+            <button type="button" class="tab-btn" data-tab="tab-identity" role="tab">Identitas &amp; Tampilan</button>
+            <button type="button" class="tab-btn" data-tab="tab-security" role="tab">Akun Admin</button>
+            <button type="button" class="tab-btn" data-tab="tab-cloud" role="tab">Database Cloud</button>
+            <button type="button" class="tab-btn" data-tab="tab-backup" role="tab">Backup &amp; Reset</button>
+          </div>
+
+          <!-- ================= TAB 1: PENGATURAN LINK SUB APLIKASI ================= -->
+          <div id="tab-links" class="tab-panel">
+            <!-- Form Menu 1: Manajemen TU & QR Hadir -->
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title">1. Manajemen TU &amp; QR Hadir</h3>
+                <span id="badge-status-tu" class="status-badge warn">Belum Diatur</span>
+              </div>
+
+              <div class="form-group">
+                <label for="tu-name" class="form-label">Nama Aplikasi</label>
+                <input type="text" id="tu-name" class="form-input" maxlength="60" placeholder="Manajemen TU & QR Hadir">
+              </div>
+
+              <div class="form-group">
+                <label for="tu-desc" class="form-label">Deskripsi Singkat</label>
+                <input type="text" id="tu-desc" class="form-input" maxlength="100" placeholder="Sistem Administrasi dan Kehadiran Sekolah">
+              </div>
+
+              <div class="form-group">
+                <label for="tu-url" class="form-label">URL Aplikasi Eksternal</label>
+                <input type="url" id="tu-url" class="form-input" placeholder="https://contoh-aplikasi-tu.sch.id">
+                <span class="form-hint">Hanya mengizinkan tautan dengan protokol http:// atau https://</span>
+              </div>
+
+              <div class="switch-row">
+                <span class="switch-label">Status Aplikasi Aktif</span>
+                <label class="switch">
+                  <input type="checkbox" id="tu-active" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="btn-save-tu" class="btn btn-primary">Simpan</button>
+                <button type="button" id="btn-test-tu" class="btn btn-secondary">Tes Link</button>
+                <button type="button" id="btn-reset-tu" class="btn btn-outline">Reset</button>
+              </div>
+            </div>
+
+            <!-- Form Menu 2: Jurnal 7 KAIH -->
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title">2. Jurnal 7 KAIH</h3>
+                <span id="badge-status-jurnal" class="status-badge warn">Belum Diatur</span>
+              </div>
+
+              <div class="form-group">
+                <label for="jurnal-name" class="form-label">Nama Aplikasi</label>
+                <input type="text" id="jurnal-name" class="form-input" maxlength="60" placeholder="Jurnal 7 KAIH">
+              </div>
+
+              <div class="form-group">
+                <label for="jurnal-desc" class="form-label">Deskripsi Singkat</label>
+                <input type="text" id="jurnal-desc" class="form-input" maxlength="100" placeholder="Jurnal Pembiasaan dan Aktivitas Harian">
+              </div>
+
+              <div class="form-group">
+                <label for="jurnal-url" class="form-label">URL Aplikasi Eksternal</label>
+                <input type="url" id="jurnal-url" class="form-input" placeholder="https://contoh-jurnal-7kaih.sch.id">
+                <span class="form-hint">Hanya mengizinkan tautan dengan protokol http:// atau https://</span>
+              </div>
+
+              <div class="switch-row">
+                <span class="switch-label">Status Aplikasi Aktif</span>
+                <label class="switch">
+                  <input type="checkbox" id="jurnal-active" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="btn-save-jurnal" class="btn btn-primary">Simpan</button>
+                <button type="button" id="btn-test-jurnal" class="btn btn-secondary">Tes Link</button>
+                <button type="button" id="btn-reset-jurnal" class="btn btn-outline">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= TAB 2: IDENTITAS SEKOLAH & TAMPILAN ================= -->
+          <div id="tab-identity" class="tab-panel hidden">
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title">Identitas Sekolah</h3>
+              </div>
+
+              <div class="form-group">
+                <label for="set-school-name" class="form-label">Nama Sekolah</label>
+                <input type="text" id="set-school-name" class="form-input" maxlength="80">
+              </div>
+
+              <div class="form-group">
+                <label for="set-app-name" class="form-label">Nama Aplikasi</label>
+                <input type="text" id="set-app-name" class="form-input" maxlength="80">
+              </div>
+
+              <div class="form-group">
+                <label for="set-app-desc" class="form-label">Deskripsi / Subjudul Aplikasi</label>
+                <input type="text" id="set-app-desc" class="form-input" maxlength="100">
+              </div>
+
+              <div class="form-group">
+                <label for="set-footer-info" class="form-label">Informasi Footer</label>
+                <input type="text" id="set-footer-info" class="form-input" maxlength="120">
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title">Logo Sekolah &amp; Tampilan</h3>
+              </div>
+
+              <!-- Pengaturan Logo (Unggah Gambar Base64) -->
+              <div class="form-group">
+                <label class="form-label">Logo Sekolah (Base64)</label>
+                <div class="logo-preview-row">
+                  <div id="admin-logo-preview" class="logo-preview-box"></div>
+                  <div style="flex:1; min-width:0;">
+                    <input type="file" id="set-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden">
+                    <div class="btn-row" style="margin-top:0;">
+                      <button type="button" id="btn-upload-logo" class="btn btn-secondary" style="min-height:38px; padding:0.45rem 0.85rem; font-size:0.78rem;">Unggah Gambar</button>
+                      <button type="button" id="btn-reset-logo" class="btn btn-outline" style="min-height:38px; padding:0.45rem 0.85rem; font-size:0.78rem;">Logo Default</button>
+                    </div>
+                    <span id="logo-file-info" class="form-hint">Format PNG/JPG/WEBP/SVG (maks. 5 MB). Otomatis dikonversi &amp; dikompresi ke Base64.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pengaturan Warna Tema -->
+              <div class="form-group">
+                <label class="form-label">Warna Utama Aplikasi</label>
+                <div class="color-swatches" id="color-swatches">
+                  <button type="button" class="swatch-btn" data-color="#0F2557" style="background:#0F2557;" title="Biru Navy (Default)"></button>
+                  <button type="button" class="swatch-btn" data-color="#1D4ED8" style="background:#1D4ED8;" title="Biru Modern"></button>
+                  <button type="button" class="swatch-btn" data-color="#047857" style="background:#047857;" title="Hijau Zamrud"></button>
+                  <button type="button" class="swatch-btn" data-color="#5B21B6" style="background:#5B21B6;" title="Ungu Elegan"></button>
+                  <button type="button" class="swatch-btn" data-color="#991B1B" style="background:#991B1B;" title="Merah Marun"></button>
+                  <input type="color" id="set-primary-color" class="color-picker-input" value="#0F2557" title="Pilih warna kustom">
+                </div>
+              </div>
+
+              <!-- Pengaturan Tata Letak Menu -->
+              <div class="form-group">
+                <label for="set-menu-layout" class="form-label">Tampilan Menu Aplikasi</label>
+                <select id="set-menu-layout" class="form-select">
+                  <option value="grid">Grid 2 Kolom (Gaya Launcher HP)</option>
+                  <option value="list">Daftar 1 Kolom (Kartu Lebar)</option>
+                </select>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="btn-save-identity" class="btn btn-primary btn-full">Simpan Identitas &amp; Tampilan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= TAB 3: KEAMANAN AKUN ADMIN ================= -->
+          <div id="tab-security" class="tab-panel hidden">
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title">Ubah Username &amp; Password Admin</h3>
+              </div>
+
+              <div class="security-notice">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Perubahan kredensial hanya tersimpan di browser perangkat ini. Untuk pengelolaan terpusat lintas perangkat, diperlukan pengembangan backend server.</span>
+              </div>
+
+              <form id="form-change-credentials" autocomplete="off">
+                <div class="form-group">
+                  <label for="sec-current-pw" class="form-label">Password Saat Ini</label>
+                  <div class="password-wrap">
+                    <input type="password" id="sec-current-pw" class="form-input" required placeholder="Masukkan password saat ini">
+                    <button type="button" class="toggle-pw-btn" data-target="sec-current-pw" aria-label="Tampilkan Password">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="sec-new-user" class="form-label">Username Baru</label>
+                  <input type="text" id="sec-new-user" class="form-input" required minlength="3" maxlength="32" placeholder="Minimal 3 karakter">
+                </div>
+
+                <div class="form-group">
+                  <label for="sec-new-pw" class="form-label">Password Baru</label>
+                  <div class="password-wrap">
+                    <input type="password" id="sec-new-pw" class="form-input" required minlength="6" placeholder="Minimal 6 karakter">
+                    <button type="button" class="toggle-pw-btn" data-target="sec-new-pw" aria-label="Tampilkan Password">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="sec-confirm-pw" class="form-label">Konfirmasi Password Baru</label>
+                  <div class="password-wrap">
+                    <input type="password" id="sec-confirm-pw" class="form-input" required minlength="6" placeholder="Ulangi password baru">
+                    <button type="button" class="toggle-pw-btn" data-target="sec-confirm-pw" aria-label="Tampilkan Password">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Simpan Kredensial Baru</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- ================= TAB 4: DATABASE CLOUD (GOOGLE APPS SCRIPT) ================= -->
+          <div id="tab-cloud" class="tab-panel hidden">
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title">Koneksi Google Sheets (GAS)</h3>
+                <span id="badge-cloud-status" class="status-badge warn">Mode Lokal</span>
+              </div>
+
+              <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.5;">
+                Hubungkan aplikasi ke Web App <strong>Google Apps Script</strong> agar seluruh pengaturan sekolah, tautan aplikasi, dan akun admin (Salted SHA-256) tersimpan terpusat di Google Spreadsheet dan otomatis tersinkron ke semua perangkat.
+              </p>
+
+              <div class="form-group">
+                <label for="set-gas-url" class="form-label">URL Web App Google Apps Script</label>
+                <input type="url" id="set-gas-url" class="form-input" placeholder="https://script.google.com/macros/s/AKfy.../exec">
+                <span class="form-hint">Deploy Code.gs sebagai Web App dengan akses "Anyone (Siapa saja)", lalu tempel URL-nya di sini.</span>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" id="btn-save-gas" class="btn btn-primary">Simpan &amp; Uji Koneksi</button>
+                <button type="button" id="btn-sync-gas" class="btn btn-secondary">Sinkronkan Sekarang</button>
+                <button type="button" id="btn-disconnect-gas" class="btn btn-outline">Putuskan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= TAB 5: BACKUP, IMPORT & RESET ================= -->
+          <div id="tab-backup" class="tab-panel hidden">
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title">Backup &amp; Restore Konfigurasi</h3>
+              </div>
+
+              <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:1rem;">
+                Ekspor seluruh pengaturan (identitas sekolah, tampilan, dan tautan aplikasi) ke dalam file JSON untuk dicadangkan atau dipindahkan ke perangkat lain.
+              </p>
+
+              <div class="btn-row">
+                <button type="button" id="btn-export-json" class="btn btn-primary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  <span>Backup ke JSON</span>
+                </button>
+
+                <input type="file" id="input-import-json" accept="application/json,.json" class="hidden">
+                <button type="button" id="btn-import-json" class="btn btn-secondary">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <span>Import dari JSON</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-card" style="border-color: #FECACA;">
+              <div class="settings-card-header">
+                <h3 class="settings-card-title" style="color: var(--danger-text);">Reset Pengaturan Awal</h3>
+              </div>
+              <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:1rem;">
+                Tindakan ini akan mengembalikan seluruh konfigurasi aplikasi, tautan sub-aplikasi, logo, tema, serta akun admin ke pengaturan bawaan pabrik.
+              </p>
+              <button type="button" id="btn-factory-reset" class="btn btn-danger-solid">Reset Semua ke Pengaturan Awal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BAGIAN 3: JAVASCRIPT VANILLA (script.js)
+       Terstruktur, aman dari HTML Injection, tanpa eval(), tanpa alert/confirm
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. KONSTANTA & KONFIGURASI BAWAAN
+         ------------------------------------------------------------------- */
+      // TEMPEL URL WEB APP GOOGLE APPS SCRIPT ANDA DI SINI AGAR OTOMATIS AKTIF DI SEMUA HP:
+      const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxtDoriPNpCl6j1-qBhBxlU4Pj4JQbegmUYs_AjbwlWH7QJw0sGofue5kUtyRvyPazc/exec';
+
+      const STORAGE_KEY = 'sdn1_durian_payung_superapp_v1';
+      const GAS_URL_KEY = 'sdn1_durian_payung_gas_url';
+      const SESSION_KEY = 'sdn1_durian_payung_admin_session';
+      const TOKEN_KEY   = 'sdn1_durian_payung_admin_token';
+      const APP_VERSION = '1.1.0';
+
+      // Logo SVG bawaan (Perisai Sekolah Modern) agar selalu tampil tajam tanpa ketergantungan gambar eksternal
+      const DEFAULT_LOGO_SVG = `
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4L8 14V30C8 45.4 18.2 57.6 32 61C45.8 57.6 56 45.4 56 30V14L32 4Z" fill="#0F2557"/>
+          <path d="M32 9L13 17V30C13 42.4 21.1 52.3 32 55.4C42.9 52.3 51 42.4 51 30V17L32 9Z" fill="#1E56A0"/>
+          <path d="M21 25H43V29H21V25ZM24 32H40V36H24V32ZM28 39H36V43H28V39Z" fill="#FFFFFF"/>
+          <circle cx="32" cy="19" r="3.5" fill="#F97316"/>
+        </svg>
+      `;
+
+      function getDefaultConfig() {
+        const defaultSalt = 'sdn1dp_local_salt_v1';
+        return {
+          identity: {
+            schoolName: 'SDN 1 Durian Payung',
+            appName: 'SDN 1 Durian Payung Super App',
+            appDesc: 'Portal Layanan Digital Sekolah',
+            footerInfo: 'Portal Layanan Digital Sekolah',
+            logoData: '', // Kosong berarti menggunakan DEFAULT_LOGO_SVG
+            primaryColor: '#0F2557',
+            menuLayout: 'grid' // 'grid' atau 'list'
+          },
+          apps: {
+            tu: {
+              name: 'Manajemen TU & QR Hadir',
+              desc: 'Sistem Administrasi dan Kehadiran Sekolah',
+              url: '',
+              active: true
+            },
+            jurnal: {
+              name: 'Jurnal 7 KAIH',
+              desc: 'Jurnal Pembiasaan dan Aktivitas Harian',
+              url: '',
+              active: true
+            }
+          },
+          admin: {
+            username: 'admin',
+            salt: defaultSalt,
+            passwordHash: hashLocalPassword('admin123', defaultSalt)
+          }
+        };
+      }
+
+      /* -------------------------------------------------------------------
+         1B. IMPLEMENTASI SHA-256 MURNI (BEKERJA DI HTTPS MAUPUN FILE://)
+         ------------------------------------------------------------------- */
+      function sha256Hex(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+        const mathPow = Math.pow;
+        const maxWord = mathPow(2, 32);
+        let result = '';
+        const words = [];
+        const asciiBitLength = ascii.length * 8;
+
+        const hash = [];
+        const k = [];
+        let primeCounter = 0;
+        const isComposite = {};
+
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+
+        ascii += '\x80';
+        while ((ascii.length % 64) - 56) ascii += '\x00';
+        for (let i = 0; i < ascii.length; i++) {
+          const j = ascii.charCodeAt(i);
+          words[i >> 2] |= j << ((3 - i) % 4) * 8;
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+
+        for (let j = 0; j < words.length;) {
+          const w = words.slice(j, (j += 16));
+          const oldHash = hash.slice(0);
+
+          for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 = hash[7]
+              + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+              + ((e & hash[5]) ^ ((~e) & hash[6]))
+              + k[i]
+              + (w[i] = (i < 16) ? w[i] : (
+                w[i - 16]
+                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+            hash.unshift((temp1 + temp2) | 0);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.pop();
+          }
+          for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+
+        for (let i = 0; i < 8; i++) {
+          for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? '0' : '') + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      function generateLocalSalt() {
+        return sha256Hex(Date.now() + ':' + Math.random() + ':' + navigator.userAgent).substring(0, 24);
+      }
+
+      function hashLocalPassword(password, salt) {
+        let digest = sha256Hex(salt + '::' + password);
+        for (let i = 1; i < 200; i++) {
+          digest = sha256Hex(digest + '::' + salt);
+        }
+        return digest;
+      }
+
+      /* -------------------------------------------------------------------
+         2. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE + GAS CLOUD
+         ------------------------------------------------------------------- */
+      let config = loadConfig();
+      let isAdminLoggedIn = sessionStorage.getItem(SESSION_KEY) === 'true';
+      let adminToken = sessionStorage.getItem(TOKEN_KEY) || '';
+      let tempLogoData = null; // Menyimpan perubahan logo sementara sebelum tombol Simpan ditekan
+
+      function getGasUrl() {
+        const stored = (localStorage.getItem(GAS_URL_KEY) || '').trim();
+        return stored || DEFAULT_GAS_URL.trim();
+      }
+
+      function isCloudEnabled() {
+        return isValidHttpUrl(getGasUrl());
+      }
+
+      /**
+       * Mengirim request POST ke Google Apps Script (menggunakan text/plain untuk hindari CORS preflight)
+       */
+      async function gasPost(payload) {
+        const url = getGasUrl();
+        if (!isValidHttpUrl(url)) {
+          throw new Error('URL Google Apps Script belum diatur.');
+        }
+
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (_) {
+          throw new Error('Respon server GAS bukan JSON valid. Pastikan Deployment aksesnya "Anyone (Siapa saja)".');
+        }
+
+        if (data && data.code === 'UNAUTHORIZED') {
+          isAdminLoggedIn = false;
+          adminToken = '';
+          sessionStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(TOKEN_KEY);
+          updateAdminAuthView();
+        }
+        return data;
+      }
+
+      /**
+       * Mengambil konfigurasi terbaru dari Google Sheets
+       */
+      async function syncFromCloud(silent = false) {
+        const url = getGasUrl();
+        if (!isValidHttpUrl(url)) return false;
+
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(url + sep + 'action=getConfig&t=' + Date.now(), { method: 'GET' });
+          const json = await res.json();
+
+          if (!json || !json.ok || !json.data) {
+            throw new Error((json && json.error) || 'Gagal memuat data dari Google Sheets.');
+          }
+
+          const defaults = getDefaultConfig();
+          config.identity = Object.assign({}, defaults.identity, json.data.identity || {});
+          config.apps.tu = Object.assign({}, defaults.apps.tu, (json.data.apps && json.data.apps.tu) || {});
+          config.apps.jurnal = Object.assign({}, defaults.apps.jurnal, (json.data.apps && json.data.apps.jurnal) || {});
+
+          saveConfig();
+          renderHome();
+          if (isAdminLoggedIn) populateAdminForms();
+
+          if (!silent) showToast('Data berhasil disinkronkan dari Google Sheets.', 'success');
+          return true;
+        } catch (err) {
+          console.error('Gagal sinkronisasi GAS:', err);
+          if (!silent) showToast('Gagal terhubung ke Google Sheets: ' + err.message, 'error');
+          return false;
+        }
+      }
+
+      function loadConfig() {
+        const defaults = getDefaultConfig();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaults;
+          const parsed = JSON.parse(raw);
+
+          // Migrasi otomatis password lama (plaintext) ke Salted SHA-256
+          const parsedAdmin = parsed.admin || {};
+          let adminObj = Object.assign({}, defaults.admin);
+          if (parsedAdmin.username) adminObj.username = parsedAdmin.username;
+
+          if (parsedAdmin.passwordHash && parsedAdmin.salt) {
+            adminObj.passwordHash = parsedAdmin.passwordHash;
+            adminObj.salt = parsedAdmin.salt;
+          } else if (parsedAdmin.password) {
+            const newSalt = generateLocalSalt();
+            adminObj.salt = newSalt;
+            adminObj.passwordHash = hashLocalPassword(parsedAdmin.password, newSalt);
+          }
+
+          // Gabungkan secara aman dengan default agar properti baru tidak hilang
+          return {
+            identity: Object.assign({}, defaults.identity, parsed.identity || {}),
+            apps: {
+              tu: Object.assign({}, defaults.apps.tu, (parsed.apps && parsed.apps.tu) || {}),
+              jurnal: Object.assign({}, defaults.apps.jurnal, (parsed.apps && parsed.apps.jurnal) || {})
+            },
+            admin: adminObj
+          };
+        } catch (err) {
+          console.error('Gagal membaca konfigurasi dari LocalStorage:', err);
+          return defaults;
+        }
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+          return true;
+        } catch (err) {
+          console.error('Gagal menyimpan konfigurasi:', err);
+          showToast('Penyimpanan penuh atau tidak diizinkan oleh browser.', 'error');
+          return false;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         3. UTILITAS KEAMANAN, VALIDASI & WARNA
+         ------------------------------------------------------------------- */
+
+      /**
+       * Validasi ketat URL: hanya mengizinkan protokol http: dan https:
+       */
+      function isValidHttpUrl(str) {
+        if (!str || typeof str !== 'string') return false;
+        const trimmed = str.trim();
+        if (!trimmed) return false;
+        try {
+          const parsed = new URL(trimmed);
+          return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      /**
+       * Validasi warna hex (#RRGGBB)
+       */
+      function isValidHexColor(hex) {
+        return typeof hex === 'string' && /^#[0-9A-Fa-f]{6}$/.test(hex);
+      }
+
+      /**
+       * Membuat variasi warna lebih terang untuk gradasi header
+       */
+      function lightenHex(hex, percent) {
+        if (!isValidHexColor(hex)) return '#1E56A0';
+        const num = parseInt(hex.slice(1), 16);
+        const r = Math.min(255, ((num >> 16) & 255) + Math.round(255 * percent));
+        const g = Math.min(255, ((num >> 8) & 255) + Math.round(255 * percent));
+        const b = Math.min(255, (num & 255) + Math.round(255 * percent));
+        return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+      }
+
+      /**
+       * Menerapkan tema warna dinamis ke variabel CSS
+       */
+      function applyThemeColor(hex) {
+        const safeHex = isValidHexColor(hex) ? hex : '#0F2557';
+        const lightHex = lightenHex(safeHex, 0.14);
+        document.documentElement.style.setProperty('--primary-color', safeHex);
+        document.documentElement.style.setProperty('--primary-light', lightHex);
+
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', safeHex);
+      }
+
+      /**
+       * Merender logo secara aman (mencegah HTML injection)
+       */
+      function renderLogoInto(containerEl, logoData) {
+        if (!containerEl) return;
+        containerEl.textContent = ''; // Bersihkan konten lama
+
+        const isSafeDataImage = typeof logoData === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(logoData);
+        const isSafeUrl = isValidHttpUrl(logoData);
+
+        if (isSafeDataImage || isSafeUrl) {
+          const img = document.createElement('img');
+          img.src = logoData;
+          img.alt = 'Logo Sekolah';
+          img.onerror = function () {
+            containerEl.innerHTML = DEFAULT_LOGO_SVG;
+          };
+          containerEl.appendChild(img);
+        } else {
+          containerEl.innerHTML = DEFAULT_LOGO_SVG;
+        }
+      }
+
+      /**
+       * Mengonversi file gambar menjadi Base64 Data URL terkompresi
+       * agar ringan di LocalStorage dan muat pada batas sel Google Sheets (< 45.000 karakter)
+       */
+      function compressImageToBase64(file, maxChars = 44000) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('File bukan gambar yang valid.'));
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const ctx = canvas.getContext('2d');
+              const sizes = [220, 180, 140, 110];
+              const qualities = [0.85, 0.72, 0.58];
+
+              for (let s = 0; s < sizes.length; s++) {
+                const maxDim = sizes[s];
+                let width = img.naturalWidth || img.width || maxDim;
+                let height = img.naturalHeight || img.height || maxDim;
+
+                if (width > maxDim || height > maxDim) {
+                  if (width >= height) {
+                    height = Math.max(1, Math.round((height * maxDim) / width));
+                    width = maxDim;
+                  } else {
+                    width = Math.max(1, Math.round((width * maxDim) / height));
+                    height = maxDim;
+                  }
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+                ctx.clearRect(0, 0, width, height);
+                ctx.drawImage(img, 0, 0, width, height);
+
+                // Prioritaskan WebP agar transparansi logo tetap terjaga dengan ukuran sangat kecil
+                for (let q = 0; q < qualities.length; q++) {
+                  const webpData = canvas.toDataURL('image/webp', qualities[q]);
+                  if (webpData.startsWith('data:image/webp;base64,') && webpData.length <= maxChars) {
+                    return resolve(webpData);
+                  }
+                }
+
+                // Fallback PNG (tetap menjaga transparansi)
+                const pngData = canvas.toDataURL('image/png');
+                if (pngData.length <= maxChars) {
+                  return resolve(pngData);
+                }
+
+                // Fallback JPEG dengan latar putih jika gambar sangat kompleks
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, width, height);
+                ctx.drawImage(img, 0, 0, width, height);
+                for (let q = 0; q < qualities.length; q++) {
+                  const jpgData = canvas.toDataURL('image/jpeg', qualities[q]);
+                  if (jpgData.length <= maxChars) {
+                    return resolve(jpgData);
+                  }
+                }
+              }
+
+              reject(new Error('Gambar terlalu kompleks untuk dikompresi ke Base64. Gunakan logo yang lebih sederhana.'));
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /**
+       * Memperbarui teks informasi status logo Base64 di panel admin
+       */
+      function updateLogoFileInfo(logoData) {
+        const infoEl = document.getElementById('logo-file-info');
+        if (!infoEl) return;
+        if (typeof logoData === 'string' && /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(logoData)) {
+          const kb = (logoData.length / 1024).toFixed(1);
+          infoEl.textContent = 'Logo Base64 aktif (' + kb + ' KB). Klik "Simpan Identitas & Tampilan" jika baru diubah.';
+        } else {
+          infoEl.textContent = 'Format PNG/JPG/WEBP/SVG (maks. 5 MB). Otomatis dikonversi & dikompresi ke Base64.';
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         4. UTILITAS UI: TOAST, LOADING OVERLAY & MODAL KONFIRMASI
+         ------------------------------------------------------------------- */
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = 'toast ' + type;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(-10px)';
+          toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+          setTimeout(() => toast.remove(), 260);
+        }, 3200);
+      }
+
+      function showLoading(title, sub) {
+        const overlay = document.getElementById('loading-overlay');
+        const titleEl = document.getElementById('loading-title');
+        const subEl = document.getElementById('loading-sub');
+        if (titleEl) titleEl.textContent = title || 'Memuat...';
+        if (subEl) subEl.textContent = sub || 'Mohon tunggu sebentar';
+        if (overlay) overlay.classList.remove('hidden');
+      }
+
+      function hideLoading() {
+        const overlay = document.getElementById('loading-overlay');
+        if (overlay) overlay.classList.add('hidden');
+      }
+
+      function askConfirm(title, message) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('confirm-modal');
+          const titleEl = document.getElementById('confirm-title');
+          const msgEl = document.getElementById('confirm-message');
+          const btnCancel = document.getElementById('confirm-cancel-btn');
+          const btnOk = document.getElementById('confirm-ok-btn');
+
+          if (!modal || !btnCancel || !btnOk) {
+            resolve(false);
+            return;
+          }
+
+          titleEl.textContent = title || 'Konfirmasi';
+          msgEl.textContent = message || 'Apakah Anda yakin ingin melanjutkan?';
+          modal.classList.remove('hidden');
+
+          function cleanup(result) {
+            modal.classList.add('hidden');
+            btnCancel.removeEventListener('click', onCancel);
+            btnOk.removeEventListener('click', onOk);
+            resolve(result);
+          }
+
+          function onCancel() { cleanup(false); }
+          function onOk() { cleanup(true); }
+
+          btnCancel.addEventListener('click', onCancel);
+          btnOk.addEventListener('click', onOk);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         5. SAPAAN DINAMIS, TANGGAL & JAM LOKAL
+         ------------------------------------------------------------------- */
+      function updateDateTime() {
+        const now = new Date();
+        const hour = now.getHours();
+
+        let greeting = 'Selamat Malam';
+        if (hour >= 4 && hour < 11) greeting = 'Selamat Pagi';
+        else if (hour >= 11 && hour < 15) greeting = 'Selamat Siang';
+        else if (hour >= 15 && hour < 18) greeting = 'Selamat Sore';
+
+        const greetingEl = document.getElementById('greeting-text');
+        const dateEl = document.getElementById('greeting-date');
+        const clockEl = document.getElementById('live-clock');
+
+        if (greetingEl) greetingEl.textContent = greeting;
+
+        if (dateEl) {
+          try {
+            dateEl.textContent = new Intl.DateTimeFormat('id-ID', {
+              weekday: 'long',
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            }).format(now);
+          } catch (_) {
+            dateEl.textContent = now.toDateString();
+          }
+        }
+
+        if (clockEl) {
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          clockEl.textContent = hh + ':' + mm;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         6. RENDER HALAMAN UTAMA (HOME)
+         ------------------------------------------------------------------- */
+      function renderHome() {
+        const id = config.identity;
+
+        applyThemeColor(id.primaryColor);
+        document.title = id.appName;
+
+        renderLogoInto(document.getElementById('header-logo'), id.logoData);
+        document.getElementById('header-app-name').textContent = id.appName;
+        document.getElementById('header-app-desc').textContent = id.appDesc;
+        document.getElementById('greeting-school-badge').textContent = id.schoolName;
+
+        const grid = document.getElementById('apps-grid');
+        if (grid) {
+          grid.classList.toggle('layout-list', id.menuLayout === 'list');
+        }
+
+        ['tu', 'jurnal'].forEach((key) => {
+          const app = config.apps[key];
+          const card = document.getElementById('card-app-' + key);
+          const dot = document.getElementById('dot-app-' + key);
+          const titleEl = document.getElementById('title-app-' + key);
+          const descEl = document.getElementById('desc-app-' + key);
+          const btnEl = document.getElementById('btn-launch-' + key);
+
+          if (titleEl) titleEl.textContent = app.name;
+          if (descEl) descEl.textContent = app.desc;
+
+          if (card) {
+            card.classList.toggle('is-inactive', !app.active);
+            card.setAttribute('aria-label', 'Buka ' + app.name);
+          }
+
+          if (dot) {
+            dot.className = 'app-status-dot';
+            if (!app.active) {
+              dot.classList.add('disabled');
+              dot.title = 'Aplikasi dinonaktifkan';
+            } else if (isValidHttpUrl(app.url)) {
+              dot.classList.add('configured');
+              dot.title = 'Aplikasi siap digunakan';
+            } else {
+              dot.classList.add('unconfigured');
+              dot.title = 'Belum dikonfigurasi oleh administrator';
+            }
+          }
+
+          if (btnEl) {
+            const labelSpan = btnEl.querySelector('span');
+            if (labelSpan) {
+              labelSpan.textContent = app.active ? 'Buka Aplikasi' : 'Nonaktif';
+            }
+          }
+        });
+
+        document.getElementById('footer-school-name').textContent = id.schoolName;
+        document.getElementById('footer-custom-info').textContent = id.footerInfo;
+        document.getElementById('footer-copyright').textContent = '\u00A9 ' + new Date().getFullYear() + ' ' + id.schoolName;
+        document.getElementById('footer-version').textContent = 'Versi ' + APP_VERSION;
+
+        updateDateTime();
+      }
+
+      /**
+       * Membuka Sub-Aplikasi Eksternal
+       */
+      function launchExternalApp(key) {
+        const app = config.apps[key];
+        if (!app) return;
+
+        if (!app.active) {
+          showToast('Aplikasi "' + app.name + '" sedang dinonaktifkan oleh administrator.', 'warning');
+          return;
+        }
+
+        if (!isValidHttpUrl(app.url)) {
+          showToast('Aplikasi belum dikonfigurasi oleh administrator', 'warning');
+          return;
+        }
+
+        showLoading('Membuka ' + app.name, 'Mengarahkan ke layanan sekolah...');
+
+        setTimeout(() => {
+          hideLoading();
+          const win = window.open(app.url, '_blank', 'noopener,noreferrer');
+          if (!win) {
+            window.location.href = app.url;
+          }
+        }, 550);
+      }
+
+      /* -------------------------------------------------------------------
+         7. NAVIGASI & PANEL PENGATURAN ADMIN
+         ------------------------------------------------------------------- */
+      function showHomeView() {
+        document.getElementById('view-admin').classList.add('hidden');
+        document.getElementById('view-home').classList.remove('hidden');
+        renderHome();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function showAdminView() {
+        document.getElementById('view-home').classList.add('hidden');
+        document.getElementById('view-admin').classList.remove('hidden');
+        updateAdminAuthView();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function updateAdminAuthView() {
+        const loginSection = document.getElementById('admin-login-section');
+        const panelSection = document.getElementById('admin-panel-section');
+        const btnLogout = document.getElementById('btn-logout');
+        const noticeText = document.getElementById('login-security-notice-text');
+
+        if (noticeText) {
+          if (isCloudEnabled()) {
+            noticeText.innerHTML = '<strong>Terhubung ke Google Sheets:</strong> Autentikasi menggunakan Salted Iterated SHA-256 &amp; Session Token di server Google Apps Script.';
+          } else {
+            noticeText.innerHTML = '<strong>Mode Lokal (LocalStorage):</strong> Autentikasi LocalStorage hanya cocok untuk penggunaan terbatas pada perangkat ini.';
+          }
+        }
+
+        if (isAdminLoggedIn) {
+          loginSection.classList.add('hidden');
+          panelSection.classList.remove('hidden');
+          btnLogout.classList.remove('hidden');
+          populateAdminForms();
+        } else {
+          loginSection.classList.remove('hidden');
+          panelSection.classList.add('hidden');
+          btnLogout.classList.add('hidden');
+          const pwInput = document.getElementById('login-password');
+          if (pwInput) pwInput.value = '';
+        }
+      }
+
+      function updateAppStatusBadge(key) {
+        const badge = document.getElementById('badge-status-' + key);
+        const app = config.apps[key];
+        if (!badge || !app) return;
+
+        badge.className = 'status-badge';
+        if (!app.active) {
+          badge.classList.add('off');
+          badge.textContent = 'Nonaktif';
+        } else if (isValidHttpUrl(app.url)) {
+          badge.classList.add('ok');
+          badge.textContent = 'Terkonfigurasi';
+        } else {
+          badge.classList.add('warn');
+          badge.textContent = 'Belum Diatur';
+        }
+      }
+
+      function highlightColorSwatch(hex) {
+        const normalized = String(hex || '').toUpperCase();
+        document.querySelectorAll('.swatch-btn').forEach((btn) => {
+          const isMatch = String(btn.dataset.color || '').toUpperCase() === normalized;
+          btn.classList.toggle('selected', isMatch);
+        });
+      }
+
+      function populateAdminForms() {
+        // Tab 1: Link Sub Aplikasi
+        ['tu', 'jurnal'].forEach((key) => {
+          const app = config.apps[key];
+          document.getElementById(key + '-name').value = app.name || '';
+          document.getElementById(key + '-desc').value = app.desc || '';
+          document.getElementById(key + '-url').value = app.url || '';
+          document.getElementById(key + '-active').checked = Boolean(app.active);
+          updateAppStatusBadge(key);
+        });
+
+        // Tab 2: Identitas & Tampilan
+        const id = config.identity;
+        document.getElementById('set-school-name').value = id.schoolName || '';
+        document.getElementById('set-app-name').value = id.appName || '';
+        document.getElementById('set-app-desc').value = id.appDesc || '';
+        document.getElementById('set-footer-info').value = id.footerInfo || '';
+        document.getElementById('set-primary-color').value = isValidHexColor(id.primaryColor) ? id.primaryColor : '#0F2557';
+        document.getElementById('set-menu-layout').value = id.menuLayout === 'list' ? 'list' : 'grid';
+
+        tempLogoData = id.logoData || '';
+        renderLogoInto(document.getElementById('admin-logo-preview'), tempLogoData);
+        updateLogoFileInfo(tempLogoData);
+        highlightColorSwatch(id.primaryColor);
+
+        // Tab 3: Akun Admin
+        document.getElementById('sec-new-user').value = config.admin.username || 'admin';
+
+        // Tab 4: Database Cloud
+        const gasUrl = getGasUrl();
+        document.getElementById('set-gas-url').value = gasUrl;
+        const cloudBadge = document.getElementById('badge-cloud-status');
+        if (cloudBadge) {
+          cloudBadge.className = 'status-badge ' + (isCloudEnabled() ? 'ok' : 'warn');
+          cloudBadge.textContent = isCloudEnabled() ? 'Terhubung Cloud' : 'Mode Lokal';
+        }
+      }
+
+      async function handleSaveAppLink(key) {
+        const name = document.getElementById(key + '-name').value.trim();
+        const desc = document.getElementById(key + '-desc').value.trim();
+        const url = document.getElementById(key + '-url').value.trim();
+        const active = document.getElementById(key + '-active').checked;
+
+        if (!name) {
+          showToast('Nama aplikasi tidak boleh kosong.', 'error');
+          return;
+        }
+
+        if (url !== '' && !isValidHttpUrl(url)) {
+          showToast('URL tidak valid. Harus diawali http:// atau https://', 'error');
+          return;
+        }
+
+        const appData = {
+          name,
+          desc: desc || 'Layanan Digital Sekolah',
+          url,
+          active
+        };
+
+        if (isCloudEnabled()) {
+          showLoading('Menyimpan Tautan...', 'Mengirim perubahan ke Google Sheets');
+          try {
+            const res = await gasPost({
+              action: 'saveApp',
+              token: adminToken,
+              appKey: key,
+              appData
+            });
+            hideLoading();
+            if (!res.ok) {
+              showToast(res.error || 'Gagal menyimpan ke Google Sheets.', 'error');
+              return;
+            }
+          } catch (err) {
+            hideLoading();
+            showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+            return;
+          }
+        }
+
+        config.apps[key] = appData;
+        if (saveConfig()) {
+          updateAppStatusBadge(key);
+          renderHome();
+          showToast('Pengaturan "' + name + '" berhasil disimpan.', 'success');
+        }
+      }
+
+      function handleTestAppLink(key) {
+        const url = document.getElementById(key + '-url').value.trim();
+        if (!isValidHttpUrl(url)) {
+          showToast('Masukkan URL valid (http:// atau https://) terlebih dahulu.', 'warning');
+          return;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      async function handleResetAppLink(key) {
+        const ok = await askConfirm(
+          'Reset Menu Aplikasi?',
+          'URL dan pengaturan menu ini akan dikembalikan ke nilai bawaan.'
+        );
+        if (!ok) return;
+
+        const defaultApp = getDefaultConfig().apps[key];
+
+        if (isCloudEnabled()) {
+          showLoading('Mereset Menu...', 'Menyimpan perubahan ke Google Sheets');
+          try {
+            const res = await gasPost({
+              action: 'saveApp',
+              token: adminToken,
+              appKey: key,
+              appData: defaultApp
+            });
+            hideLoading();
+            if (!res.ok) {
+              showToast(res.error || 'Gagal mereset menu di Google Sheets.', 'error');
+              return;
+            }
+          } catch (err) {
+            hideLoading();
+            showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+            return;
+          }
+        }
+
+        config.apps[key] = defaultApp;
+        if (saveConfig()) {
+          populateAdminForms();
+          renderHome();
+          showToast('Pengaturan menu berhasil direset.', 'info');
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         8. EVENT LISTENERS
+         ------------------------------------------------------------------- */
+      function initEventListeners() {
+        // Navigasi Beranda <-> Admin
+        document.getElementById('btn-open-admin').addEventListener('click', showAdminView);
+        document.getElementById('btn-back-home').addEventListener('click', showHomeView);
+
+        // Klik & Aksesibilitas Keyboard pada Kartu Aplikasi
+        ['tu', 'jurnal'].forEach((key) => {
+          const card = document.getElementById('card-app-' + key);
+          if (!card) return;
+          card.addEventListener('click', () => launchExternalApp(key));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              launchExternalApp(key);
+            }
+          });
+        });
+
+        // Toggle Tampilkan/Sembunyikan Password
+        document.querySelectorAll('.toggle-pw-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            if (!input) return;
+            input.type = input.type === 'password' ? 'text' : 'password';
+          });
+        });
+
+        // Login Admin (Cloud GAS / Mode Lokal Salted SHA-256)
+        document.getElementById('form-admin-login').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const username = document.getElementById('login-username').value.trim();
+          const password = document.getElementById('login-password').value;
+
+          if (!username || !password) {
+            showToast('Username dan password wajib diisi.', 'error');
+            return;
+          }
+
+          if (isCloudEnabled()) {
+            showLoading('Memverifikasi Login...', 'Memeriksa kredensial ke Google Sheets');
+            try {
+              const res = await gasPost({
+                action: 'login',
+                username,
+                password
+              });
+              hideLoading();
+              if (!res.ok) {
+                showToast(res.error || 'Username atau password salah.', 'error');
+                return;
+              }
+              isAdminLoggedIn = true;
+              adminToken = res.token || '';
+              sessionStorage.setItem(SESSION_KEY, 'true');
+              sessionStorage.setItem(TOKEN_KEY, adminToken);
+              config.admin.username = res.username || username;
+              if (res.data) {
+                const defaults = getDefaultConfig();
+                config.identity = Object.assign({}, defaults.identity, res.data.identity || {});
+                config.apps.tu = Object.assign({}, defaults.apps.tu, (res.data.apps && res.data.apps.tu) || {});
+                config.apps.jurnal = Object.assign({}, defaults.apps.jurnal, (res.data.apps && res.data.apps.jurnal) || {});
+              }
+              saveConfig();
+              renderHome();
+              updateAdminAuthView();
+              showToast('Login berhasil. Selamat datang, ' + config.admin.username + '!', 'success');
+            } catch (err) {
+              hideLoading();
+              showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+            }
+            return;
+          }
+
+          // Autentikasi Mode Lokal
+          const inputHash = hashLocalPassword(password, config.admin.salt);
+          if (username === config.admin.username && inputHash === config.admin.passwordHash) {
+            isAdminLoggedIn = true;
+            sessionStorage.setItem(SESSION_KEY, 'true');
+            updateAdminAuthView();
+            showToast('Login berhasil (Mode Lokal).', 'success');
+          } else {
+            showToast('Username atau password salah.', 'error');
+          }
+        });
+
+        // Logout Admin
+        document.getElementById('btn-logout').addEventListener('click', async () => {
+          if (isCloudEnabled() && adminToken) {
+            try {
+              await gasPost({ action: 'logout', token: adminToken });
+            } catch (_) {
+              // Abaikan error jaringan saat logout
+            }
+          }
+          isAdminLoggedIn = false;
+          adminToken = '';
+          sessionStorage.removeItem(SESSION_KEY);
+          sessionStorage.removeItem(TOKEN_KEY);
+          updateAdminAuthView();
+          showToast('Anda telah keluar dari panel admin.', 'info');
+        });
+
+        // Navigasi Tab Pengaturan Admin
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetTab = btn.getAttribute('data-tab');
+            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+            btn.classList.add('active');
+            const panel = document.getElementById(targetTab);
+            if (panel) panel.classList.remove('hidden');
+          });
+        });
+
+        // Tombol Pengaturan Menu 1 (TU & QR Hadir)
+        document.getElementById('btn-save-tu').addEventListener('click', () => handleSaveAppLink('tu'));
+        document.getElementById('btn-test-tu').addEventListener('click', () => handleTestAppLink('tu'));
+        document.getElementById('btn-reset-tu').addEventListener('click', () => handleResetAppLink('tu'));
+
+        // Tombol Pengaturan Menu 2 (Jurnal 7 KAIH)
+        document.getElementById('btn-save-jurnal').addEventListener('click', () => handleSaveAppLink('jurnal'));
+        document.getElementById('btn-test-jurnal').addEventListener('click', () => handleTestAppLink('jurnal'));
+        document.getElementById('btn-reset-jurnal').addEventListener('click', () => handleResetAppLink('jurnal'));
+
+        // Unggah Logo File & Konversi Otomatis ke Base64
+        const logoFileInput = document.getElementById('set-logo-file');
+        document.getElementById('btn-upload-logo').addEventListener('click', () => logoFileInput.click());
+
+        logoFileInput.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          if (file.size > 5 * 1024 * 1024) {
+            showToast('Ukuran gambar terlalu besar. Maksimal 5 MB.', 'error');
+            logoFileInput.value = '';
+            return;
+          }
+
+          if (!file.type.startsWith('image/')) {
+            showToast('File harus berupa gambar (PNG, JPG, WEBP, atau SVG).', 'error');
+            logoFileInput.value = '';
+            return;
+          }
+
+          try {
+            const base64Data = await compressImageToBase64(file);
+            tempLogoData = base64Data;
+            renderLogoInto(document.getElementById('admin-logo-preview'), tempLogoData);
+            updateLogoFileInfo(tempLogoData);
+            showToast('Logo berhasil dikonversi ke Base64. Tekan "Simpan Identitas & Tampilan" untuk menerapkan.', 'success');
+          } catch (err) {
+            showToast(err.message || 'Gagal memproses gambar logo.', 'error');
+          } finally {
+            logoFileInput.value = '';
+          }
+        });
+
+        // Reset Logo ke Default
+        document.getElementById('btn-reset-logo').addEventListener('click', () => {
+          tempLogoData = '';
+          logoFileInput.value = '';
+          renderLogoInto(document.getElementById('admin-logo-preview'), '');
+          updateLogoFileInfo('');
+          showToast('Logo dikembalikan ke default. Jangan lupa simpan perubahan.', 'info');
+        });
+
+        // Swatch Warna Tema
+        const colorPicker = document.getElementById('set-primary-color');
+        document.querySelectorAll('.swatch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const hex = btn.dataset.color;
+            colorPicker.value = hex;
+            highlightColorSwatch(hex);
+          });
+        });
+
+        colorPicker.addEventListener('input', (e) => {
+          highlightColorSwatch(e.target.value);
+        });
+
+        // Simpan Identitas & Tampilan
+        document.getElementById('btn-save-identity').addEventListener('click', async () => {
+          const schoolName = document.getElementById('set-school-name').value.trim();
+          const appName = document.getElementById('set-app-name').value.trim();
+          const appDesc = document.getElementById('set-app-desc').value.trim();
+          const footerInfo = document.getElementById('set-footer-info').value.trim();
+          const primaryColor = document.getElementById('set-primary-color').value;
+          const menuLayout = document.getElementById('set-menu-layout').value;
+
+          if (!schoolName || !appName) {
+            showToast('Nama sekolah dan nama aplikasi wajib diisi.', 'error');
+            return;
+          }
+
+          const identityPayload = {
+            schoolName,
+            appName,
+            appDesc: appDesc || 'Portal Layanan Digital Sekolah',
+            footerInfo: footerInfo || 'Portal Layanan Digital Sekolah',
+            logoData: tempLogoData || '',
+            primaryColor: isValidHexColor(primaryColor) ? primaryColor : '#0F2557',
+            menuLayout: menuLayout === 'list' ? 'list' : 'grid'
+          };
+
+          if (isCloudEnabled()) {
+            showLoading('Menyimpan Identitas...', 'Mengirim perubahan ke Google Sheets');
+            try {
+              const res = await gasPost({
+                action: 'saveIdentity',
+                token: adminToken,
+                identity: identityPayload
+              });
+              hideLoading();
+              if (!res.ok) {
+                showToast(res.error || 'Gagal menyimpan ke Google Sheets.', 'error');
+                return;
+              }
+            } catch (err) {
+              hideLoading();
+              showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+              return;
+            }
+          }
+
+          config.identity = identityPayload;
+
+          if (saveConfig()) {
+            renderHome();
+            showToast('Identitas sekolah dan tampilan berhasil diperbarui.', 'success');
+          }
+        });
+
+        // Ubah Username & Password Admin (Salted SHA-256)
+        document.getElementById('form-change-credentials').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const curPw = document.getElementById('sec-current-pw').value;
+          const newUser = document.getElementById('sec-new-user').value.trim();
+          const newPw = document.getElementById('sec-new-pw').value;
+          const confirmPw = document.getElementById('sec-confirm-pw').value;
+
+          if (newUser.length < 3) {
+            showToast('Username baru minimal 3 karakter.', 'error');
+            return;
+          }
+          if (newPw.length < 6) {
+            showToast('Password baru minimal 6 karakter.', 'error');
+            return;
+          }
+          if (newPw !== confirmPw) {
+            showToast('Konfirmasi password baru tidak cocok.', 'error');
+            return;
+          }
+
+          if (isCloudEnabled()) {
+            showLoading('Memperbarui Kredensial...', 'Menghash password dengan Salted SHA-256 di server');
+            try {
+              const res = await gasPost({
+                action: 'changeCredentials',
+                token: adminToken,
+                currentPassword: curPw,
+                newUsername: newUser,
+                newPassword: newPw
+              });
+              hideLoading();
+              if (!res.ok) {
+                showToast(res.error || 'Gagal mengubah kredensial.', 'error');
+                return;
+              }
+              config.admin.username = newUser;
+              saveConfig();
+              document.getElementById('form-change-credentials').reset();
+              document.getElementById('sec-new-user').value = newUser;
+              showToast('Username & password baru tersimpan aman (Salted SHA-256) di Google Sheets.', 'success');
+            } catch (err) {
+              hideLoading();
+              showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+            }
+            return;
+          }
+
+          // Mode Lokal (Salted SHA-256)
+          const curHash = hashLocalPassword(curPw, config.admin.salt);
+          if (curHash !== config.admin.passwordHash) {
+            showToast('Password saat ini tidak sesuai.', 'error');
+            return;
+          }
+
+          const newSalt = generateLocalSalt();
+          config.admin.username = newUser;
+          config.admin.salt = newSalt;
+          config.admin.passwordHash = hashLocalPassword(newPw, newSalt);
+
+          if (saveConfig()) {
+            document.getElementById('form-change-credentials').reset();
+            document.getElementById('sec-new-user').value = newUser;
+            showToast('Username dan password admin berhasil diperbarui (Salted SHA-256).', 'success');
+          }
+        });
+
+        // Pengaturan Database Cloud (Google Apps Script)
+        document.getElementById('btn-save-gas').addEventListener('click', async () => {
+          const urlVal = document.getElementById('set-gas-url').value.trim();
+          if (!isValidHttpUrl(urlVal)) {
+            showToast('Masukkan URL Web App Google Apps Script yang valid (https://...).', 'error');
+            return;
+          }
+
+          showLoading('Menguji Koneksi...', 'Menghubungi Google Apps Script');
+          try {
+            const sep = urlVal.includes('?') ? '&' : '?';
+            const res = await fetch(urlVal + sep + 'action=ping&t=' + Date.now());
+            const json = await res.json();
+            hideLoading();
+
+            if (!json || !json.ok) {
+              throw new Error((json && json.error) || 'Respon server tidak valid.');
+            }
+
+            localStorage.setItem(GAS_URL_KEY, urlVal);
+            await syncFromCloud(true);
+
+            // Minta login ulang agar mendapatkan Session Token resmi dari server GAS
+            isAdminLoggedIn = false;
+            adminToken = '';
+            sessionStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(TOKEN_KEY);
+
+            showToast('Berhasil terhubung ke Google Sheets! Silakan login ulang dengan akun admin Cloud.', 'success');
+            updateAdminAuthView();
+          } catch (err) {
+            hideLoading();
+            showToast('Koneksi gagal: ' + err.message, 'error');
+          }
+        });
+
+        document.getElementById('btn-sync-gas').addEventListener('click', async () => {
+          if (!isCloudEnabled()) {
+            showToast('URL Google Apps Script belum diatur.', 'warning');
+            return;
+          }
+          showLoading('Menyinkronkan...', 'Mengambil data terbaru dari Google Sheets');
+          await syncFromCloud(false);
+          hideLoading();
+        });
+
+        document.getElementById('btn-disconnect-gas').addEventListener('click', async () => {
+          const ok = await askConfirm(
+            'Putuskan Koneksi Cloud?',
+            'Aplikasi akan kembali menggunakan penyimpanan lokal browser (LocalStorage) pada perangkat ini.'
+          );
+          if (!ok) return;
+
+          localStorage.removeItem(GAS_URL_KEY);
+          adminToken = '';
+          sessionStorage.removeItem(TOKEN_KEY);
+          populateAdminForms();
+          showToast('Koneksi Google Sheets diputuskan. Kembali ke Mode Lokal.', 'info');
+        });
+
+        // Export Backup JSON
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          try {
+            // Ekspor konfigurasi tanpa menyertakan password mentah demi keamanan file backup
+            const exportPayload = {
+              app: 'SDN 1 Durian Payung Super App',
+              version: APP_VERSION,
+              exportedAt: new Date().toISOString(),
+              identity: config.identity,
+              apps: config.apps
+            };
+            const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'sdn1-durian-payung-config.json';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('File backup JSON berhasil diunduh.', 'success');
+          } catch (err) {
+            console.error(err);
+            showToast('Gagal membuat file backup.', 'error');
+          }
+        });
+
+        // Import Konfigurasi dari JSON
+        const importInput = document.getElementById('input-import-json');
+        document.getElementById('btn-import-json').addEventListener('click', () => importInput.click());
+
+        importInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+
+          const reader = new FileReader();
+          reader.onload = async function (ev) {
+            try {
+              const imported = JSON.parse(ev.target.result);
+              if (!imported || typeof imported !== 'object' || !imported.identity || !imported.apps) {
+                throw new Error('Struktur file JSON tidak sesuai.');
+              }
+
+              // Validasi URL pada file import
+              ['tu', 'jurnal'].forEach((k) => {
+                if (imported.apps[k] && imported.apps[k].url && !isValidHttpUrl(imported.apps[k].url)) {
+                  imported.apps[k].url = '';
+                }
+              });
+
+              const defaults = getDefaultConfig();
+              const newIdentity = Object.assign({}, defaults.identity, imported.identity);
+              const newApps = {
+                tu: Object.assign({}, defaults.apps.tu, imported.apps.tu || {}),
+                jurnal: Object.assign({}, defaults.apps.jurnal, imported.apps.jurnal || {})
+              };
+
+              if (isCloudEnabled()) {
+                showLoading('Mengimpor ke Cloud...', 'Menyimpan konfigurasi JSON ke Google Sheets');
+                const res = await gasPost({
+                  action: 'importConfig',
+                  token: adminToken,
+                  identity: newIdentity,
+                  apps: newApps
+                });
+                hideLoading();
+                if (!res.ok) {
+                  showToast(res.error || 'Gagal mengimpor ke Google Sheets.', 'error');
+                  return;
+                }
+              }
+
+              config.identity = newIdentity;
+              config.apps = newApps;
+
+              if (saveConfig()) {
+                populateAdminForms();
+                renderHome();
+                showToast('Konfigurasi berhasil diimpor dari file JSON.', 'success');
+              }
+            } catch (err) {
+              hideLoading();
+              console.error(err);
+              showToast('File JSON tidak valid atau rusak.', 'error');
+            } finally {
+              importInput.value = '';
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // Reset Pabrik (Semua Pengaturan)
+        document.getElementById('btn-factory-reset').addEventListener('click', async () => {
+          const ok = await askConfirm(
+            'Reset Semua Pengaturan?',
+            'Seluruh tautan aplikasi, logo, dan tema akan kembali ke setelan awal. Lanjutkan?'
+          );
+          if (!ok) return;
+
+          if (isCloudEnabled()) {
+            showLoading('Mereset Cloud...', 'Mengembalikan setelan awal di Google Sheets');
+            try {
+              const res = await gasPost({ action: 'factoryReset', token: adminToken });
+              hideLoading();
+              if (!res.ok) {
+                showToast(res.error || 'Gagal mereset di Google Sheets.', 'error');
+                return;
+              }
+            } catch (err) {
+              hideLoading();
+              showToast('Gagal menghubungi server GAS: ' + err.message, 'error');
+              return;
+            }
+          }
+
+          config = getDefaultConfig();
+          localStorage.removeItem(STORAGE_KEY);
+          populateAdminForms();
+          renderHome();
+          showToast('Seluruh pengaturan telah dikembalikan ke awal.', 'info');
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         8B. INISIALISASI PWA (SERVICE WORKER & TOMBOL INSTALASI ANDROID)
+         ------------------------------------------------------------------- */
+      let deferredInstallPrompt = null;
+
+      function initPWA() {
+        const banner = document.getElementById('pwa-install-banner');
+        const installBtn = document.getElementById('btn-pwa-install');
+
+        // Registrasi Service Worker (hanya berjalan pada HTTPS atau localhost)
+        const isSecureOrigin = window.location.protocol === 'https:' ||
+          window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1';
+
+        if ('serviceWorker' in navigator && isSecureOrigin) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch((err) => {
+              console.warn('Registrasi Service Worker dilewati:', err.message);
+            });
+          });
+        }
+
+        // Tangkap event beforeinstallprompt untuk menampilkan tombol "Pasang"
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredInstallPrompt = e;
+          if (banner) banner.classList.remove('hidden');
+        });
+
+        if (installBtn) {
+          installBtn.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              showToast('Aplikasi sedang dipasang ke layar utama HP...', 'success');
+            }
+            deferredInstallPrompt = null;
+            if (banner) banner.classList.add('hidden');
+          });
+        }
+
+        window.addEventListener('appinstalled', () => {
+          deferredInstallPrompt = null;
+          if (banner) banner.classList.add('hidden');
+          showToast('SDN 1 Durian Payung Super App berhasil dipasang!', 'success');
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         9. INISIALISASI APLIKASI
+         ------------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderHome();
+        initEventListeners();
+        initPWA();
+        // Sinkronisasi otomatis di latar belakang jika terhubung ke Google Sheets
+        if (isCloudEnabled()) {
+          syncFromCloud(true);
+        }
+        // Perbarui jam & tanggal otomatis setiap 15 detik
+        setInterval(updateDateTime, 15000);
+      });
+    })();
+  </script>
+</body>
+</html>
